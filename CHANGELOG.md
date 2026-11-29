@@ -23,6 +23,9 @@ All notable changes to this repository are documented in this file.
 
 ### Added
 
+- `alt-text`: Add a skill for writing, reviewing and auditing alt text for
+  content images in web pages, documentation, CMS content and email, with W3C,
+  WHATWG, WebAIM and GOV.UK guidance.
 - `setup-writing-framework`: Add interactive scaffolding skill to configure
   the two-stage Editorial Pipeline in repository `AGENTS.md` or `CLAUDE.md`
   files, routing Stage 1 drafting (`on-writing-well`, `ste-80`,
