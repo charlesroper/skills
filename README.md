@@ -36,6 +36,8 @@ From the target repository root:
    /setup-writing-framework
    ```
 
+3. Exclude `.agents/` from project formatters and linters. Vendored skill files must keep their lock hash. Decide whether to track or ignore the `.claude/skills` symlinks that `npx skills` creates.
+
 ## Skills in this repo
 
 - `alt-text`: Write, review and audit alt text for content images in web pages, documentation, CMS content and email, using W3C, WHATWG, WebAIM and GOV.UK guidance.

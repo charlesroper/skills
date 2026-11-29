@@ -6,6 +6,10 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `alt-text`: Require the audit to inventory every source type that emits an
+  image, not only the built HTML.
+- Project installation: Document excluding `.agents` from project formatters and
+  handling the `.claude` symlinks.
 - Rename `on-writing-well` to `writing-well` and `guardian-style-guide` to
   `style-guardian`. Behaviour is unchanged. Install the new IDs with
   `npx skills add -g charlesroper/skills --skill writing-well` or

@@ -58,14 +58,14 @@ When roles combine, satisfy the role that carries the reader's task, then add th
 
 *Completion: every image has an alt that passes the replacement test in the checklist.*
 
-**Audit.** Inventory every image in scope. Record the current alt, or note that the attribute is missing. Classify each image, test the current text against the rules, and propose a replacement. Report a table:
+**Audit.** Inventory every source that emits an `<img>`: HTML, HTM, PHP, Nunjucks, Markdown and CMS templates. Do not rely on the built output alone, and include repeated inline copies in layouts. Record the current alt, or note that the attribute is missing. Classify each image, test the current text against the rules, and propose a replacement. Report a table:
 
 | Image or location | Role | Current alt | Problem | Proposed alt |
 | --- | --- | --- | --- | --- |
 
 Flag images you cannot see instead of guessing.
 
-*Completion: every image in scope is accounted for, every problem cites a rule, and every proposed change has a replacement.*
+*Completion: every source file type that emits an image is included, the inventory count matches a repo-wide search for `<img`, every image in scope is accounted for, every problem cites a rule, and every proposed change has a replacement.*
 
 ### 4. Verify
 
@@ -109,5 +109,6 @@ Before delivering alt text, verify every item:
 8. **Links:** An image that is the only content of a link describes the destination.
 9. **Invention:** No visible detail is guessed.
 10. **Voice:** Project spelling, terminology and voice are applied where a policy exists.
+11. **Coverage:** The audit inventory includes every source type that emits an image and every repeated inline copy.
 
 The detailed principles and citations are in [references/guidance.md](references/guidance.md).
