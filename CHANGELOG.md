@@ -6,6 +6,9 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `style-guardian`: Treat a headword miss as a reason to search entry bodies,
+  variant spellings and surname-first names, and prefer `rg` with `grep` and
+  PowerShell `Select-String` fallbacks.
 - `alt-text`: Require the audit to inventory every source type that emits an
   image, not only the built HTML.
 - Project installation: Document excluding `.agents` from project formatters and
