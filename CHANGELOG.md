@@ -6,6 +6,10 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `alt-text`: Sharpen the `references/guidance.md` pointer, add per-use role
+  classification, chart/diagram source-code inspection, no demographic/identity
+  guessing for people, `<picture>` and `<input type="image">` handling,
+  filename/placeholder detection and a `Severity` column in the audit table.
 - `maintainable-css`: Upgrade to Modern MaintainableCSS (v3.0), restoring
   opt-in reuse (comma-delimited selectors, wrapper modules and mixins),
   three-tier JavaScript state (`.globalState-*`) and folder organisation from
