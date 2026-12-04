@@ -6,6 +6,12 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `maintainable-css`: Upgrade to Modern MaintainableCSS (v3.0), restoring
+  opt-in reuse (comma-delimited selectors, wrapper modules and mixins),
+  three-tier JavaScript state (`.globalState-*`) and folder organisation from
+  Adam Silver's guide while adding `@layer`, `:where()`, custom properties,
+  co-located `@media`/`@container` queries, restricted native nesting and
+  agent-specific guardrails.
 - `style-guardian`: Treat a headword miss as a reason to search entry bodies,
   variant spellings and surname-first names, and prefer `rg` with `grep` and
   PowerShell `Select-String` fallbacks.
@@ -30,6 +36,9 @@ All notable changes to this repository are documented in this file.
 
 ### Added
 
+- `maintainable-css`: Add a human-facing `README.md` explaining why Modern
+  MaintainableCSS works well for humans and agents, linking core concepts to
+  `maintainablecss.com` and documenting the five modern CSS augmentations.
 - `alt-text`: Add a skill for writing, reviewing and auditing alt text for
   content images in web pages, documentation, CMS content and email, with W3C,
   WHATWG, WebAIM and GOV.UK guidance.
