@@ -2,7 +2,7 @@
 
 Source: <https://www.theguardian.com/info/series/the-guardian-style-guide>
 
-Retrieved: 2026-11-30
+Retrieved: 2026-12-07
 
 ## Contents
 
@@ -905,6 +905,8 @@ Try to include diacritical marks if bands use them in their name, no matter how 
 
 **bar** — (legal) she was called to the bar; (political) of the House of Commons
 
+**Barbadian** — rather than Bajan, unless someone identifies as such
+
 **Bar Human Rights Committee of England and Wales (BHRC)** — An organisation that is independent of the Bar Council
 
 **barbecue**
@@ -1785,7 +1787,7 @@ Do not abbreviate to “Caymans”
 
 **celibate, celibacy** — strictly refer to being unmarried (especially for religious reasons), but it is now acceptable to use them to mean abstaining from sexual intercourse
 
-**cellphone** — or just phone. Mobile phone in British English
+**cellphone** — in US – or just phone. Mobile phone in British English
 
 **celsius** — without degree symbol and with fahrenheit equivalent in brackets: 23C (73F), -3C (27F), etc
 
