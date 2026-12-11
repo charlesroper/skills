@@ -22,5 +22,8 @@ jobs:
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py"
 
+      - name: Test Guardian lookup
+        run: python3 style-guardian/lookup.py --selftest
+
       - name: Validate repository skills
         run: python3 scripts/check_skills.py
