@@ -6,6 +6,9 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `writing-well`: Route GitHub/web `README.md` overview and prose sections through
+  `references/web-content-design.md` alongside `references/technical-docs.md`
+  so screen-foraging structure (`Bite, Snack, Meal`) applies automatically.
 - `alt-text`: Sharpen the `references/guidance.md` pointer, add per-use role
   classification, chart/diagram source-code inspection, no demographic/identity
   guessing for people, `<picture>` and `<input type="image">` handling,

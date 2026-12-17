@@ -15,7 +15,7 @@ Write and edit human-centred prose, documentation, web pages and interface copy.
    - **Reader Job:** Who is reading, what prerequisites do they bring and what must they do or understand after reading?
    - **Voice and constraints:** Pronoun stance (`you`, `we`, `I` or third person), regional style or length bounds?
    *Completion: Surface, Reader Job and voice stance are explicit.*
-2. **Load the active Surface playbook.** Read the matching file under `references/` (or multiple files when a task spans Surfaces, such as a README containing CLI error strings). *Completion: Every relevant Surface playbook in `references/` is loaded into context.*
+2. **Load the active Surface playbook.** Read the matching file under `references/` (or multiple files when a task spans Surfaces, such as a web-rendered `README.md` or a guide containing CLI error strings). *Completion: Every relevant Surface playbook in `references/` is loaded into context.*
 3. **Draft or edit.** Apply the **Universal Core** below alongside the loaded Surface playbook. *Completion: Every section, paragraph, heading or UI string serves the Reader Job and obeys both the Universal Core and the Surface playbook.*
 4. **Verify and deliver.** Check the draft against the Surface playbook's pre-delivery checklist and `## Avoid AI writing tropes` below (reading [`references/tropes.md`](./references/tropes.md) when any passage feels generated). Deliver the text directly without preamble. *Completion: Zero ungrounded concepts, zero clutter words and zero AI writing tropes remain.*
 
@@ -32,7 +32,7 @@ Read the playbook for the active **Surface**:
 
 - **Longform Prose** ([`references/longform-prose.md`](./references/longform-prose.md)): When writing essays, blog posts, post-mortems or continuous narratives read top to bottom.
 - **Technical Docs & READMEs** ([`references/technical-docs.md`](./references/technical-docs.md)): When writing READMEs, developer guides, tutorials, API references, runbooks, ADRs or release notes.
-- **Web & Content Design** ([`references/web-content-design.md`](./references/web-content-design.md)): When writing web pages, landing pages, help-centre articles, service guidance or FAQs.
+- **Web & Content Design** ([`references/web-content-design.md`](./references/web-content-design.md)): When writing web pages, web-rendered `README.md` overview or prose sections read on screen, landing pages, help-centre articles, service guidance or FAQs.
 - **UX & Microcopy** ([`references/ux-microcopy.md`](./references/ux-microcopy.md)): When writing UI labels, buttons, form fields, error messages, CLI prompts, empty states or dialogs.
 
 ## Universal Core (Zinsser mechanics)

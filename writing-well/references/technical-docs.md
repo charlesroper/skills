@@ -6,7 +6,7 @@ Apply this playbook when the active Surface is **Technical Docs & READMEs**: REA
 
 Before drafting, identify which job the document serves and keep its shape pure:
 
-- **README or overview:** Orient the reader in under a minute. State what the project is, who it is for, why it exists and how to run the first working example.
+- **README or overview:** Orient the reader in under a minute. State what the project is, who it is for, why it exists and how to run the first working example. For GitHub/web `README.md` sections read on screen (project overview, capabilities, versioning or support summaries), also apply [`web-content-design.md`](./web-content-design.md) (**Bite, Snack, Meal**, plain reader vocabulary and short web paragraphs).
 - **How-to guide or tutorial:** Walk the reader through a sequence of steps to achieve a concrete outcome. Keep exhaustive flag tables out of the walkthrough; link to reference docs instead.
 - **Reference:** Provide fast, scannable lookup for commands, parameters, APIs, types and error codes. Keep narrative explanations out of parameter tables.
 - **Architecture or decision record (ADR):** State the context, the decision made, the trade-offs accepted and the consequences in tight prose.
