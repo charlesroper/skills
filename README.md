@@ -73,7 +73,6 @@ skills/
       maintainable-css-manual.md
   writing-well/
     SKILL.md
-    update_tropes.py
     references/
       longform-prose.md
       technical-docs.md

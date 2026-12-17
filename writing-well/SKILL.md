@@ -74,5 +74,3 @@ These patterns make technical writing sound generated. Check the draft against t
 - Use `->` instead of an arrow character, and straight quotes instead of curly quotes.
 
 The full catalogue of 49 patterns, with examples, sits in [references/tropes.md](./references/tropes.md). Read it when a draft feels off and you cannot name the reason. Recorded 31 October 2026 from [tropes.fyi](https://tropes.fyi) v2.
-
-To check for a newer catalogue, run `python3 update_tropes.py`, or `python update_tropes.py` on Windows. It reports patterns added or removed and writes nothing. Add `--write` to refresh the local copy. The script uses the Python standard library and runs on Windows, macOS and Linux.

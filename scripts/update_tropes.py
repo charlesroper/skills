@@ -13,10 +13,10 @@ rewrite never lands unreviewed.
 Runs on Windows, macOS and Linux with the Python standard library alone.
 
 Usage:
-    python update_tropes.py                    # Check and report, write nothing
-    python update_tropes.py --write            # Write when different
-    python update_tropes.py --from-html page.html --check
-    python update_tropes.py --out path/tropes.md --write
+    python scripts/update_tropes.py                    # Check and report, write nothing
+    python scripts/update_tropes.py --write            # Write when different
+    python scripts/update_tropes.py --from-html page.html --check
+    python scripts/update_tropes.py --out path/tropes.md --write
 """
 
 from __future__ import annotations
@@ -35,7 +35,9 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
-DEFAULT_OUT = Path(__file__).resolve().parent / "references" / "tropes.md"
+DEFAULT_OUT = (
+    Path(__file__).resolve().parent.parent / "writing-well" / "references" / "tropes.md"
+)
 
 DATA_URI = re.compile(r'href="(data:text/markdown[^"]+)"')
 HEADING = re.compile(r"^##\s+(.+)$", re.MULTILINE)
@@ -112,8 +114,12 @@ def main() -> int:
                         help="report only, never write (the default)")
     parser.add_argument("--from-html", type=Path, metavar="PATH",
                         help="read the page from a saved file instead of the web")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
-                        help="local catalogue path (default: references/tropes.md)")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=DEFAULT_OUT,
+        help="local catalogue path (default: writing-well/references/tropes.md)",
+    )
     parser.add_argument("--url", default=PAGE_URL,
                         help="page to fetch (default: %(default)s)")
     args = parser.parse_args()

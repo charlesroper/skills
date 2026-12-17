@@ -6,6 +6,9 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `writing-well`: Move `update_tropes.py` to repo-level `scripts/update_tropes.py`
+  and remove external catalogue-fetching instructions from the distributed
+  skill bundle.
 - `writing-well`: Route GitHub/web `README.md` overview and prose sections through
   `references/web-content-design.md` alongside `references/technical-docs.md`
   so screen-foraging structure (`Bite, Snack, Meal`) applies automatically.
