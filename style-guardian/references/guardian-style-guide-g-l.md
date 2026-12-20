@@ -2,7 +2,7 @@
 
 Source: <https://www.theguardian.com/info/series/the-guardian-style-guide>
 
-Retrieved: 2026-11-30
+Retrieved: 2026-12-20
 
 ## Contents
 
@@ -98,7 +98,7 @@ Occasionally, as with Climategate or Plebgate, such an ephithet may be useful as
 
 **gender issues** — Our use of language reflects our values, as well as changes in society. Phrases such as career girl or career woman, for example, are outdated (more women have careers than men) and patronising (there is no male equivalent).
 
-So we use actor or comedian for women as well as men, not actress or comedienne (but waiter and waitress are acceptable – at least for the moment); firefighter, not fireman; PC, not WPC (police forces have abandoned the distinction), postal workers, not postmen, etc.
+So we use actor or comedian for women as well as men, not actress or comedienne; firefighter, not fireman; PC, not WPC (police forces have abandoned the distinction), postal workers, not postmen; and prefer server or waiting staff to waiter and waitress.
 
 Avoid terms such as businessmen, housewives, male nurse, woman driver, woman (lady!) doctor, etc, which reinforce outdated stereotypes. If you need to use an adjective, it is female and not “woman” in such phrases as female bishops, female MPs, female president.
 
@@ -223,8 +223,6 @@ The GLA comprises the mayor, who runs it, and the London assembly, which holds t
 **Goldsmiths, University of London** — comma but no apostrophe and no “college”
 
 **golf holes** — are given as numbers: 1st, 2nd, 18th, etc
-
-**‘golliwog’** — unless you are quoting someone directly, please use a less offensive term such as golly or golly doll
 
 **go native** — a phrase that carries derogatory connotations about Indigenous cultures. Avoid
 
