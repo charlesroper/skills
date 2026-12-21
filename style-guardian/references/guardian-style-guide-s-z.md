@@ -2,7 +2,7 @@
 
 Source: <https://www.theguardian.com/info/series/the-guardian-style-guide>
 
-Retrieved: 2026-12-07
+Retrieved: 2026-12-20
 
 ## Contents
 
@@ -202,7 +202,7 @@ amps **A**, volts **V**, watts **W**, kilowatts **kW**, megawatts **MW**, gigawa
 
 We don’t carry much coverage of events in Scotland and to be honest, even as an expat, that suits me fine. But I do care very much that we acknowledge that Scotland is a separate nation and in many ways a separate country. It has different laws, education system (primary, higher and further), local government, national government, sport, school terms, weather, property market and selling system, bank holidays, right to roam, banks and money, churches, etc.
 
-If we really want to be a national newspaper then we need to consider whether our stories apply only to England (and Wales) or Britain, or Scotland only. When we write about teachers’ pay deals, we should point out that we mean teachers in England and Wales; Scottish teachers have separate pay and management structures and union. When we write about it being half-term, we should remember that it’s known as mid-term in Scotland. When we write about bank holiday sunshine/rain, we should remember that in Scotland the weather was probably different and it possibly wasn’t even a bank holiday. When we write about the English cricket team, we should be careful not to refer to it as “we” and “us”. When the Scottish Cup final is played, we should perhaps consider devoting more than a few paragraphs at the foot of a page to Rangers winning their 100th major trophy (if it had been Manchester United we’d have had pages and pages with Bobby Charlton’s all-time fantasy first XI and a dissertation on why English clubs are the best in Europe). Andy Murray is Scottish, as well as British, rather than Scottish when he loses and British when he wins.
+If we really want to be a national newspaper then we need to consider whether our stories apply only to England (or England and Wales) or Britain, or Scotland only. When we write about teachers’ pay deals, we should point out that we mean teachers in England; Scottish and Welsh teachers have separate pay and management structures and unions. When we write about it being half-term, we should remember that it’s known as mid-term in Scotland. When we write about bank holiday sunshine/rain, we should remember that in Scotland the weather was probably different and it possibly wasn’t even a bank holiday. When we write about the English cricket team, we should be careful not to refer to it as “we” and “us”. When the Scottish Cup final is played, we should perhaps consider devoting more than a few paragraphs at the foot of a page to Rangers winning their 100th major trophy (if it had been Manchester United we’d have had pages and pages with Bobby Charlton’s all-time fantasy first XI and a dissertation on why English clubs are the best in Europe). Andy Murray is Scottish, as well as British, rather than Scottish when he loses and British when he wins.
 
 These daily oversights come across to a Scot as arrogance. They also undermine confidence in what the paper is telling the reader
 

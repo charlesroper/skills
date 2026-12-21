@@ -2,7 +2,7 @@
 
 Source: <https://www.theguardian.com/info/series/the-guardian-style-guide>
 
-Retrieved: 2026-11-30
+Retrieved: 2026-12-20
 
 ## Contents
 
@@ -1276,7 +1276,7 @@ I dedicate this book to my parents, Martin Amis and JK Rowling
 
 **paean** — song of praise; paeon metrical foot of one long and three short syllables; peon peasant
 
-**page 1** — etc but **Page 3 girl**
+**page 1** — etc but **Page 3 model**
 
 **El País** — Spanish newspaper
 
