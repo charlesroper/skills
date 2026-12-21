@@ -1,624 +1,616 @@
-# AI Writing Tropes to Avoid
+# AI Writing Patterns to Avoid
 
-Add this file to your AI assistant's system prompt or context to help it avoid
-common AI writing patterns. Source: [tropes.fyi](https://tropes.fyi) by [ossama.is](https://ossama.is)
+Adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) v3.42.0 at commit [`cbee1dd9326f958d48dd9586f89d07857842a598`](https://github.com/conorbronsdon/avoid-ai-writing/commit/cbee1dd9326f958d48dd9586f89d07857842a598), snapshot 21 December 2026. MIT licence; see [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).
 
----
+These patterns are writing-quality signals, not proof of authorship. Check context, preserve the writer's meaning and leave quoted material, code, tables, links, identifiers and established voice alone unless the edit requires otherwise. Text inside quotation marks, code blocks or explicitly illustrative examples is exempt.
 
-## Negative parallelism
+## Quick triage
 
-`consistent` · Sentence Structure
+Use P0 and P1 for quick passes. A full audit covers all three tiers.
 
-El Classico, the "It's not X -- it's Y" pattern. The single most commonly identified AI writing tell. Man I f*cking hate it. The model uses this to create false profundity by framing everything as a surprise. Once can be effective; TEN in a blog post is a genuine insult to the reader.
+### P0 — Credibility killers (fix immediately)
 
-**Avoid patterns like:**
-- "It's not bold. It's backwards."
-- "The question isn't whether to optimize. The question is when to stop."
-- "The real issue isn't technical. The real issue is organizational."
+- Cutoff disclaimers ("While specific details are limited...", "As of my last update").
+- Chatbot artifacts ("I hope this helps!", "Great question!").
+- Vague attributions without sources ("Experts believe").
+- Significance inflation on routine events.
+- Hashtag stuffing in strict social and investor registers.
 
----
+### P1 — Obvious AI smell (fix before publishing)
 
-## Em-dash addiction
+- Word-list violations (`delve`, `leverage`, `harness`, `robust`, and the other table entries).
+- Template phrases and slot-fill constructions.
+- "Let's" transition openers.
+- Synonym cycling within a paragraph.
+- Formulaic openings ("In the rapidly evolving world of...").
+- Bold overuse.
+- Generic future-narrative closers.
+- Social endorsement closers.
+- Lingering-attention claims.
+- Narrated candor.
+- Hedge-stacked predictions.
+- Real/actual adjective inflation.
+- Moral-adjective category errors.
+- Invented contrast-pair mirroring.
+- Bullet lists of bare noun phrases (5+ short adjective-plus-noun items, no verbs).
+- Tier 3 phrase clustering (3+ distinct boilerplate phrases in one piece).
 
-`consistent` · Formatting
+### P2 — Stylistic polish (fix when time allows)
 
-Compulsive overuse of em dashes for dramatic pauses, parenthetical asides and pivot points. A human writer might use 2-3 per piece (and naturally); AI will use a lot more.
+- Em dashes by register: review each dash in strict registers; flag clusters only in relaxed registers; skip in casual notes.
+- Generic conclusions ("The future looks bright").
+- Repeated setup/reversal punchlines when they replace concrete claims.
+- Judgment-only clarity checks: false agency, transformation crutch, ambiguous domain terms, consequence-free explanations and repeated empty concessions.
+- Mannered prose.
+- Compulsive rule of three.
+- Uniform paragraph length.
+- Copula avoidance (`serves as`, `features`, `boasts`).
+- Transition phrases (`Moreover`, `Furthermore`, `Additionally`).
+- Tier 3 phrase repetition (same phrase 2+ times).
+- Unnecessary hyphenation.
 
-**Avoid patterns like:**
-- "The problem -- and this is the part nobody talks about -- is systemic."
-- "The tinkerer spirit didn't die of natural causes -- it was bought out."
-- "Not recklessly, not completely -- but enough -- enough to matter."
+## Pattern catalogue
 
----
+### Formatting
 
-## Short punchy fragments
+#### Em dashes
 
-`rising` · Paragraph Structure
+Heavy em-dash use (`—` or `--`) chops sentences apart and stages emphasis. Replace extras with commas, full stops, colons, parentheses or two sentences. In strict registers (LinkedIn, marketing and promotional copy, casual public web copy, investor email), review every dash. In relaxed registers (essays, long-form blog posts, technical prose and docs), flag only clusters: consecutive sentences that pivot on a dash, several dash splices in one paragraph, or a pair of dashes splicing a second clause into a sentence that reads better split. A single well-placed dash passes there. Casual notes skip this rule. The separator in a list item that opens with a bold term or Markdown link (`- **Term** — description`) is typography, not a prose splice.
 
-Excessive use of very short sentences or sentence fragments as standalone paragraphs for MANUFACTURED EMPHASIS. RLHF training has pushed models toward "writing for readability" aimed at the lowest common denominator: one thought per sentence, no mental state-keeping required. It's an inhuman style and no real person writes first drafts this way because it doesn't match how humans think or speak.
+#### Bold overuse
 
-**Avoid patterns like:**
-- "He published this. Openly. In a book. As a priest."
-- "These weren't just products. The software side matched. Then it professionalised. But I adapted."
-- "Flaky tests. A twenty-minute build. Waiting two days for review. A staging environment that's broken half the time."
+Strip bold from most phrases. Allow at most one bolded phrase per major section, or none. If a phrase matters enough to bold, lead the sentence with it instead.
 
----
+#### Emoji in headers
 
-## Reasoning leak
+Remove emoji from headings. Social posts may use one or two sparingly at the end of a line, never mid-sentence.
 
-`new` · Composition
+#### Excessive bullet lists
 
-Unpromptedly narrating what the text or the model itself is doing, deciding, planning, or about to do, instead of just doing it and producing the output. The reader gets a voiceover of the writing's own moves and the model's deliberation. Literal chain-of-thought residue that has no place in the final output, serving solely to pollute and bloat the content.
+Flag bullet-heavy sections whose content is not genuinely list-like. Convert them to prose only when the user's scope permits restructuring; otherwise report the structural problem. Feature comparisons, step-by-step instructions and API parameters stay as lists.
 
-**Avoid patterns like:**
-- "What that changes in the design is smaller than it might appear, and what it changes is worth being precise about."
-- "I want to be exact about my own role here."
-- "I should be clear that none of this fell on me."
+#### Curly quotation marks and apostrophes
 
----
+Check the destination's style, not authorship. Use straight quotes when the destination requires them; preserve finished-publication and locale-correct punctuation (French « », German „ “). Do not flag curly apostrophes on their own.
 
-## Premise stacking
+#### Immaculate typography in casual registers
 
-`new` · Composition
+Treat correct spacing, punctuation and capitalisation as a style choice. When editing casual text, preserve the source's contractions, idiosyncratic capitalisation and deliberate rough edges; do not impose formal house style or add mistakes to imitate a person.
 
-A point (often, but not only, a question) preceded by a paragraph of its own evidence, so by the time the model spits it out it has already been made two or three times over. Increasingly common and very much linked to reasoning leaks.
+### Sentence structure
 
-**Avoid patterns like:**
-- "Is next-day delivery available in this region, and what's the current rollout status? One internal doc says it launched in the spring. Another says it's still being tested. A teammate mentioned it was paused in a message last month. Every other region has a clear answer, and if this one doesn't, that's a conversation with the partner rather than something we can fix ourselves."
-- "Now imagine if this was simply: Is next-day delivery available in this region?"
+#### Negative parallelism
 
----
+Rewrite "It's not X — it's Y" and "This isn't about X, it's about Y" as direct positive statements. Allow one per piece and only when it serves the argument. This includes the split-sentence form ("The headline isn't the speed. The real story is Y."), the multi-negation countdown ("It's not the price. It's not the features. It's the trust.") and the tailing negation ("...no guessing"). Replace the tail with a real clause or cut it. Flag the minimizer form ("isn't just/merely/simply X, it's Y") on sight; flag a repeated minimizer pattern or one that dismisses a minimum nobody proposed. Keep ordinary correlatives ("not only X but also Y", "not X but Y") and real corrections.
 
-## Preamble (announce-then-answer)
+#### Hollow intensifiers
 
-`new` · Composition
+Cut `genuine`/`genuinely`, `real` (as in "a real improvement"), `truly`, `quite frankly`, `to be honest`, `let's be clear`, `it's worth noting that` and emphatic `actually`. Keep `actually` when it marks a correction or expectation gap named nearby.
 
-Opening with what the output is about to do, a preface to the point, or a restatement of the prompt, instead of delivering the point. Includes structural announcers that name the count or shape of what follows ("Two constraints shape the design"), throat-clearing frames ("The more important point is..."), and paraphrasing the question back. The sentence sets up the answer instead of being the answer. Sits in the signposting family with compulsive-counting (states the number) and enumerated-prose (the "The first... The second..." delivery); this is the announcer that precedes them.
+#### Vague endorsement ("worth [verb]ing")
 
-**Avoid patterns like:**
-- "Two constraints shape the design."
-- "Two continuations are worth supporting, and they serve different situations."
-- "The more important point is where the decision itself sits."
+Cut `worth reading`, `worth a look`, `worth exploring`, `worth checking out`, `worth your time` when they replace a reason. State why something matters only when the source supplies that reason.
 
----
+#### Hedging
 
-## Grandiose stakes inflation
+Cut empty padding such as `it's important to note that` and redundant stacks such as `could potentially`. Preserve modals and qualifiers that carry uncertainty, a condition or a technical limitation.
 
-`rising` · Tone
+#### Missing bridge sentences
+
+Each paragraph should connect to the last. If paragraphs could be rearranged without the reader noticing, report the missing through-line. Add connective tissue only when the relationship already exists in the source and the scope permits structural editing.
+
+#### Compulsive rule of three
+
+Review repeated ornamental triads. Preserve a grouping of three when the source has three real items or the repetition serves an intentional rhetorical purpose; do not add or remove an item to meet a rhythm quota.
+
+### Words and phrases to replace
+
+Tiers set how much weight a single match carries. In replacement tables, the **Replace** column marks candidate patterns; the **With** column gives suggested replacements and is not itself a pattern list.
+
+- **Tier 1 — review every match.** Strong candidates in their listed senses. Apply context exceptions and preserve legitimate technical or author-specific uses.
+- **Tier 2 — flag in clusters.** Individually fine; two or more in the same paragraph meet the threshold. An isolated occurrence is not a finding.
+- **Tier 3 — flag by density.** Flag a word only when that word alone repeats at least `max(3, floor(wordCount × 0.03))` times. In a 1,000-word piece that is 30 uses. Count separately listed forms separately.
+
+Match inflected forms (`-ly`, `-ing`, plural, comparatives and verb conjugations) unless a variant has a distinct honest sense. Entries marked *(this form only)* cover only that exact form.
+
+#### Tier 1 — Default replacements
+
+**1A — AI frequency markers.** Words many readers treat as signs of AI writing. Review every match at full strength; a cluster can make a passage read as machine-written whoever wrote it.
+
+| Replace | With |
+|---|---|
+| delve / delve into | explore, dig into, look at |
+| landscape (metaphor) | field, space, industry, world |
+| tapestry | complex structure, rich history (or describe the actual complexity) |
+| realm | area, field, domain |
+| paradigm | model, approach, framework |
+| embark | start, begin |
+| beacon (metaphor) | example, guide, source of hope (name what provides it) |
+| testament to | shows, proves, demonstrates |
+| robust | strong, reliable, solid |
+| comprehensive | thorough, complete, full |
+| cutting-edge | latest, newest, advanced |
+| leverage (verb) | use |
+| pivotal | important, key, critical |
+| underscores | shows, highlights (cut a trailing "..., underscoring its importance" tail) |
+| meticulous / meticulously | careful, detailed, precise |
+| seamless / seamlessly | smooth, easy, without friction |
+| game-changer / game-changing | changes how [X] works (or describe what changed) |
+| hit differently / hits different | feels different, affects [me/us] differently (or cut) |
+| watershed moment | turning point, shift (or describe what changed) |
+| marking a pivotal moment | changing [X], leading to [Y] (or state what happened) |
+| the future looks bright | cut — say something specific or nothing |
+| only time will tell | cut — say something specific or nothing |
+| nestled | is located, sits, is in |
+| vibrant | lively, active (or describe what makes it active) |
+| thriving | growing, active (or cite a number) |
+| despite challenges... continues to thrive | keeps growing despite [named difficulty] (or name the challenge and response, or cut) |
+| showcasing | cut the clause, or showing / demonstrating when the object is concrete |
+| deep dive / dive into | look at, examine, explore |
+| unpack / unpacking | explain, break down, walk through |
+| bustling | busy, active (or cite what makes it busy) |
+| intricate / intricacies | complex, detailed (or name the specific complexity) |
+| complexities | problems, details (or name the actual complexities) |
+| ever-evolving | changing, growing (or describe how) |
+| enduring | lasting, long-running (or cite how long) |
+| daunting | hard, difficult, challenging |
+| holistic / holistically | complete, full, whole (or describe what is included) |
+| actionable | concrete, specific, useful (or name the next step) |
+| impactful | effective, significant (or describe the impact) |
+| learnings | lessons, findings, takeaways |
+| thought leader / thought leadership | expert, authority (or describe their actual contribution) |
+| best practices | what works, proven methods, standard approach |
+| at its core | cut — just state the thing |
+| synergy / synergies | combined effect, benefit of working together (or describe the effect) |
+| interplay | relationship, connection, interaction |
+| keen (as intensifier) | interested, eager, enthusiastic (or cut) |
+| genuinely / genuine (as intensifier) | cut — just state the fact |
+| symphony (metaphor) | coordination, balance (or describe the combination) |
+| embrace (metaphor) | adopt, accept, use, switch to |
+| load-bearing (metaphor; hyphen required) | essential, critical, necessary — or say what breaks if you remove it |
+
+Flag hyphenated `load-bearing` only when it modifies `assumption`, `claim`, `invariant`, `premise`, `constraint`, `dependency`, `argument` or `abstraction` (including plurals) on the same line. Preserve literal building terms, other nouns and predicative uses ("the wall is load-bearing").
+
+**1B — Clarity edits.** Wordiness and inflated formality, not evidence of authorship. Same fix, weaker claim.
+
+| Replace | With |
+|---|---|
+| utilize | use |
+| in order to | to |
+| due to the fact that | because |
+| serves as | is |
+| features (verb) | has, includes |
+| boasts | has |
+| presents (inflated) | is, shows, gives |
+| commence | start, begin |
+| ascertain | find out, determine, learn |
+| endeavor | effort, attempt, try |
+
+#### Tier 2 — Flag when 2+ appear in the same paragraph
+
+| Replace | With |
+|---|---|
+| harness | use, take advantage of |
+| navigate / navigating | work through, handle, deal with |
+| foster | encourage, support, build |
+| elevate | improve, raise, strengthen |
+| unleash | release, enable, unlock |
+| streamline | simplify, speed up |
+| empower | enable, let, allow |
+| bolster | support, strengthen, back up |
+| spearhead | lead, drive, run |
+| resonate / resonates with | connect with, appeal to, matter to |
+| revolutionize | change, transform, reshape (or describe what changed) |
+| facilitate / facilitates | enable, help, allow, run |
+| underpin | support, form the basis of |
+| nuanced | specific, subtle, detailed (or name the nuance) |
+| crucial | important, key, necessary |
+| multifaceted | having several parts, with several aspects |
+| ecosystem (metaphor) | system, community, network, market |
+| myriad | many, numerous (or give a number) |
+| plethora | many, a lot of (or give a number) |
+| encompass | include, cover, span |
+| catalyze | start, trigger, accelerate |
+| reimagine | rethink, redesign, rebuild |
+| galvanize | motivate, rally, push |
+| augment | add to, expand, supplement |
+| cultivate | build, develop, grow |
+| illuminate | clarify, explain, show |
+| elucidate | explain, clarify, spell out |
+| juxtapose | compare, contrast, set side by side |
+| paradigm-shifting | changes the basic model (or describe what shifted) |
+| transformative / transformation | changes how [X] works; major change, overhaul (or describe what changed) |
+| cornerstone | foundation, basis, key part |
+| paramount | most important, top priority |
+| poised (to) | ready, set, about to |
+| burgeoning | growing, emerging (or cite a number) |
+| nascent | new, early-stage, emerging |
+| quintessential | typical, classic, defining |
+| overarching | main, central, broad |
+| quietly | cut, or name the concrete contrast |
+| deeply (significance collocations only) | cut, or name what specifically runs deep |
+| underpinning / underpinnings | basis, foundation, what supports |
+| dependable *(this form only)* | reliable, consistent (or name the record) |
+| clearer *(this form only)* | easier to read, easier to follow (or say what changed) |
+| practical *(this form only)* | workable, usable (or name what makes it work) |
+| steady *(this form only)* | constant, even, regular (or give the rate or range) |
+
+`dependable`, `clearer`, `practical` and `steady` rate something without describing it. One alone is never a finding. `deeply` counts only in significance collocations such as "deeply integrated" and "deeply committed"; literal uses such as "deeply nested" do not count.
+
+#### Tier 3 — Flag only at high density
+
+| Word | What to do |
+|---|---|
+| significant / significantly | Replace some with specifics: numbers, comparisons, examples |
+| innovative / innovation | Describe what is actually new |
+| effective / effectively | Say how or cite a metric |
+| dynamic / dynamics | Name the actual forces or changes |
+| scalable / scalability | Describe what scales and to what |
+| compelling | Say why it compels |
+| unprecedented | Name the precedent it breaks (or cut) |
+| exceptional / exceptionally | Cite what makes it an exception |
+| remarkable / remarkably | Say what is worth remarking on |
+| sophisticated | Describe the sophistication |
+| instrumental | Say what role it played |
+| world-class / state-of-the-art / best-in-class | Cite a benchmark or comparison |
+| verbatim | Usually redundant with the verb ("copies X verbatim" becomes "copies X"). If exactness matters, name it: byte-for-byte, word for word, unchanged |
+
+#### Tier 3 phrases — Flag at density or in clusters
+
+Flag the same phrase 2+ times, or 3+ distinct phrases from this table in one piece.
+
+| Phrase | What to do |
+|---|---|
+| emerging sector / emerging space / emerging category | Name the actual sector or what is emerging |
+| the integration of (X with Y) | Describe what is being integrated and what changes |
+| the intersection of (X and Y) | Pick the specific overlap that matters or cut the framing |
+| community-driven | Name what the community does |
+| long-term sustainability | Cite the time horizon and the constraint |
+| user engagement | Name the action behind "engagement" |
+| decentralized compute | Specify the architecture or cut the category label |
+| (sustainable) reward emissions | Cite the emission schedule and the sink |
+| tokenized incentive structures | Describe the actual mechanism (vesting, gauge, bonded LP) |
+| designed for long-term [X] | Cut "designed for" and state the property |
+
+#### Audience-fit note: domain-term collision (judgment only)
+
+In cryptography writing, flag generic "proof" or "proof point" only when a reader could mistake supporting evidence for a cryptographic proof. Preserve literal cryptographic proofs, ordinary "proof of purchase", and strategy uses whose meaning is clear.
+
+### Template phrases (avoid)
+
+Slot-fill constructions read as interchangeable boilerplate. Treat these as clarity edits, not evidence of authorship.
+
+- "a [adjective] step towards [adjective] AI infrastructure": use a capability, benchmark or outcome already supplied; otherwise cut the empty modifier or flag the missing detail.
+- "a [adjective] step forward for [noun]": say what changed only when the source establishes it. Neutral descriptions ("a first step towards the full API") stay.
+- "Whether you're [X] or [Y]": false breadth. Pick the audience you address or cut.
+- "I recently had the pleasure of [verb]-ing": stock opener. Say what happened: "I talked to", "I read", "I attended".
+
+### Transition phrases to remove or rewrite
+
+- "Moreover" / "Furthermore" / "Additionally": restructure so the connection is obvious, or use "and", "also", "on top of that".
+- "In today's [X]" / "In an era where": cut or state specific context.
+- "It's worth noting that" / "Notably": state the fact.
+- "Here's what's interesting" / "Here's what caught my eye" / "Here's what stood out": reader-steering frames. Let content signal importance, or lead with the supplied reason.
+- "In conclusion" / "In summary" / "To summarize": make the conclusion obvious.
+- "When it comes to": talk about the thing directly.
+- "At the end of the day": cut.
+- "That said" / "That being said": cut or use "but", "yet", "however"; do not overuse any one of them.
+
+### Structural issues
+
+- **Uniform paragraph length:** Review same-size paragraphs when boundaries do not follow the argument. Preserve regular structure when the genre, voice or content calls for it. Adjust boundaries around source-supported ideas, not word quotas.
+- **Repeated paragraph structure:** When paragraphs each make a claim, give an example and restate the claim, check what the closing lines add. Point to redundant lines. Preserve repeated formats that help readers compare options, follow instructions or hear a deliberate refrain.
+- **Formulaic openings:** If the piece opens with broad context before the point ("In the rapidly evolving world of..."), cut local throat-clearing. Moving context or rebuilding the opening needs structural scope and supplied facts only.
+- **Suspiciously clean grammar:** Keep deliberate fragments, sentences starting with "And" or "But", and comma splices for effect when they carry the voice.
 
-Everything is the most important thing ever. AI inflates the stakes of every argument to world-historical significance. A blog post about API pricing becomes a meditation on the fate of civilisation.
+### Significance inflation
 
-**Avoid patterns like:**
-- "This will fundamentally reshape how we think about everything."
-- "the next decade of software won't look like a smarter version of today. It will look like something entirely new"
+Phrases such as "marking a pivotal moment in the evolution of..." or "a watershed moment for the industry" inflate routine events. State what happened and let the reader judge. If the sentence still works after deleting the inflation clause, delete it. Bare "in the evolution of" is ordinary English. Also flag:
 
----
+- **Hedge-then-puff:** "Though the bridge saw only limited use, it contributes to the broader history..." Keep the concession and facts; cut the unsupported importance claim unless the source supports it.
+- **Place in a wider history:** "The council seat forms part of the wider history of women's participation..." Cut the claim if the source gives no connection; if it does, state the connection concretely.
+- **Influence on discussions:** "The project has shaped conversations about..." Cut unless the source identifies the debate and shows the influence.
 
-## Compulsive counting
+### Aphorism formulas
 
-`new` · Tone
+Slot-fill profundity: "X is the language of Y", "the architecture of trust", "X is not a tool but a mirror". Replace the formula with the source-supported claim it gestures at. Do not invent a claim from the metaphor. Leave quotations and established idioms ("time is money").
 
-Ever since we bullied models for not being able to count they have been building toward this moment. Claude et al. are super excited to share their newfound ability to count by stating the exact number of items before listing them, as if getting the count right were itself the achievement.
+### Mannered prose
 
-**Avoid patterns like:**
-- "Five things we wish to discuss"
-- "Two joints, one beam rated for the load, one measurement and one calculation is enough to answer all four."
-- "Four reasons why this will work"
+A figure of speech stands in for a plain statement: "Temperature is a dial worth turning here" for "try a few temperatures here". Ask whether a literal phrase says the same thing more exactly; if so, use it. Take the literal claim from the source; if the source does not say what the figure means, flag the gap. Preserve literary voice and developed metaphors.
 
----
+### Generic future-narrative closers
 
-## Invented concept labels
+"May become one of the most important narratives of the next market cycle", "could become the defining trend..." This is a prediction with no testable content. Use a falsifiable version only when the source supplies the claim and details; otherwise cut it or flag the missing detail.
 
-`rising` · Tone
+### Hedge-stacked predictions
 
-AI clusters invented compound labels that sound analytical without being grounded. It appends abstract problem-nouns (paradox, trap, creep, divide, vacuum, inversion) to domain words -- "supervision paradox", "acceleration trap", "workload creep" -- and uses them as if they're established, rigorously defined terms. They function as rhetorical shorthand: name a thing, skip the argument. Multiple such labels in the same piece is a strong signal of AI slop.
+Stacking a modal with a hedge adverb: "could potentially create", "may eventually unlock", "might ultimately transform". Keep the one qualifier that preserves the source's intended uncertainty. If the intended confidence is unclear and matters, leave it and ask.
 
-**Avoid patterns like:**
-- "the supervision paradox"
-- "the acceleration trap"
-- "workload creep"
+### "Real/actual" adjective inflation
 
----
+"Real on-chain tokenomics", "actual reward sustainability", "genuine utility", "true product-market fit". The intensifier implies the rest of the field is fake without naming the contrast. Drop it when no contrast is named; add a specific claim only when the source supplies it. If the sentence names the fake or superficial version ("actual revenue from paying customers, not grants"), keep the contrast.
 
-## Rule of Three pattern
+### Moral-adjective category errors
 
-`consistent` · Sentence Structure
+Moral or character adjectives (`honest`, `genuine`, `faithful`, `truthful`) paired with non-agentic technical nouns (`shape`, `number`, `representation`, `accuracy`, `curve`, `output`): "an honest shape", "described honestly". State a concrete property only when the source establishes it (`realistic` or `clearer` only if those are the properties), or cut the unsupported adjective or adverb. Also flag "the assumption stops being true" (use "breaks down" or "no longer holds") and gratuitous universal quantifiers ("every first-year course") when the actual scope is narrower.
 
-Overuse of the rule-of-three pattern, often extended to four or five. A single tricolon is elegant; three back-to-back tricolons (tri-tricolons) are a pattern recognition failure.
+### Transformation crutch
 
-**Avoid patterns like:**
-- "Products impress people; platforms empower them. Products solve problems; platforms create worlds. Products scale linearly; platforms scale exponentially."
-- "These are design flaws, not syntax errors. They compile. They might even work. But they're code smells."
-- "Measure ticket throughput and you get ... Measure velocity and you get ... Measure code coverage and you get ..."
+Repeated unexplained relabeling: "the concern turns into panic", "a feature turns into a strategy". Ask what changed; use supplied facts if they explain it. Preserve literal transformations ("water turns into ice"), supported metaphors and changes explained elsewhere in the passage. Repeated labels with no explanation still flag.
 
----
+### Hashtag stuffing
 
-## Belaboring the unnecessary
+Long trailing hashtag blocks (6+ tags on a short post) distract, especially broad tags. Use 2-3 specific tags or none. Exclude issue/PR references (`#88`), CSS hex colours with a digit, preprocessor directives, URL fragments, Markdown headings and code spans. A channel name counts as a tag. Treat 5+ as a soft tell in social and investor profiles.
 
-`new` · Composition
+### Bullet lists of bare noun phrases
 
-Stating a minor or uncontroversial point just to defend it as if anticipating an objection nobody was going to raise.
+Five or more consecutive bullets where each is a short (≤6 word) adjective-plus-noun phrase with no verb: "Stable mining efficiency / Reliable pool connectivity / Optimized RandomX performance". When restructuring is authorized, convert to prose or rewrite as full claims using supplied details. Preserve genuine list content such as changelog entries, todos, parameter docs and ingredient lists.
 
-**Avoid patterns like:**
-- "We are setting this out in full rather than quietly changing the recommendation, because the failure mode is the reason it matters."
-- "I don't mean any of that as cynicism about players."
-- "We would rather not put a number on the load the beam can carry until the material testing is complete, because the figure is set almost entirely by three factors that sit with the supplier rather than with us."
+### Copula avoidance
 
----
+Passages that replace "is" or "has" with fancier verbs such as "serves as", "features", "boasts", "presents" or "represents" can sound like press releases. Default to "is" or "has" unless a more specific verb adds meaning. Keep a product noun or actual role ("Mina serves as chair during the hearing").
 
-## "Quietly" and other magic adverbs
+### Subjectless fragments and agentless passives
 
-`consistent` · Word Choice
+Dropped subjects and hidden actors: "No configuration file needed.", "The results are preserved automatically.", "Support for nested queries was added." Name the actor when the source identifies it, and prefer active voice unless the actor is irrelevant. Do not invent `you`, a team or a system component. Terse reference registers (README lists, changelog entries, parameter docs, commit subjects) stay as they are. Adapted from `blader/humanizer` P13.
 
-Overuse of "quietly" and similar adverbs to convey subtle importance or understated power. AI reaches for these adverbs to make mundane descriptions feel significant. Also includes: "deeply", "fundamentally", "remarkably", "arguably", and the standalone construction "unusually well [X]".
+### False agency
 
-**Avoid patterns like:**
-- "quietly orchestrating workflows, decisions, and interactions"
-- "the one that quietly suffocates everything else"
-- "a quiet intelligence behind it"
+An obscured accountable decision-maker: "The decision emerged after the offsite." Apply only when a specific person or team exercised judgment and naming them matters. Name the actor only when the source identifies them; otherwise ask who decided. Preserve conventional personification ("the data shows"), literal system behavior and collective shorthand ("the market rewards shipping").
 
----
+### Synonym cycling
 
-## The Tie-Back
+Rotating synonyms in one paragraph ("developers... engineers... practitioners... builders") for the same referent obscures the clearest term. Use that term consistently. If the right word appears three times, keep all three. If different labels name distinct concepts, keep both and flag ambiguity instead.
 
-`consistent` · Composition
+### Vague attributions
 
-Closing by restating the answer and looping it back to the original question, instead of stopping once the answer is given. The reply has already delivered the point, then bolts a summary of itself back onto the ask ("So, to answer your question, X does Y").
+"Experts believe", "Studies show", "Research suggests", "Industry leaders agree", "Industry analysts say" without naming the expert or study. Cite the source when supplied; otherwise flag the gap or cut the unsupported claim. Do not turn an attributed claim into the writer's own assertion by dropping the attribution, and do not invent a source.
 
-**Avoid patterns like:**
-- "So, to answer your question: yes, the employee can be added to the app."
-- "In short, this gives you everything you need to ship."
-- "To bring it back to what you asked, the design runs on both systems."
+### Vague connection
 
----
+"associated with", "connected with", "in connection with" or "in association with" used to avoid naming a person's or organization's actual relationship: "was associated with the leadership of Harbor Labs." Write the supplied relationship; if the source does not name it, flag the gap. Keep statistical associations, stated cultural associations and ordinary legal usage.
 
-## Vague attributions
+### Filler phrases
 
-`consistent` · Tone
+Strip mechanical padding:
 
-Attributing claims to unnamed authorities instead of being specific. AI loves to invoke "experts", "observers", "industry reports", and "several publications" without naming anyone. It also inflates the quantity of sources -- presenting what one person said as a widely held view, or writing "several publications have cited" when it means two. If you can't name the expert, you don't have a source.
+- "It is important to note that": state it.
+- "In terms of": rewrite.
+- "The reality is that": cut or state the claim.
 
-**Avoid patterns like:**
-- "Experts argue that this approach has significant drawbacks."
-- "Industry reports suggest that adoption is accelerating."
-- "Observers have cited the initiative as a turning point."
+### Generic conclusions (P2)
 
----
+"The future looks bright", "Only time will tell", "One thing is certain", "As we move forward". Cut filler disguised as conclusions. Add a closing thought only when the source supplies one.
 
-## Self-echo
+### Chatbot artifacts
 
-`new` · Composition
+"I hope this helps!", "Certainly!", "Absolutely!", "Great question!", "Feel free to reach out", "Let me know if you need anything else". Remove conversational filler and sign-offs. Also cut meta-narration that announces the piece ("In this article, we will explore...", "Let's dive in!") and start directly.
 
-The model reuses one of its own words or phrases from earlier in the same document as if paying it off, when it's really the same narrow vocabulary surfacing again under sustained topic pressure.
+### "Let's" constructions
 
-**Avoid patterns like:**
-- "quietly become the real source of truth ... nothing you've ever believed can quietly disappear"
-- "what you believed last week isn't there to check anymore ... nothing you've ever believed can quietly disappear"
-- "wearing the same italics ... wearing a different costume"
+"Let's explore", "Let's take a look", "Let's break this down", "Let's examine" as false-collaborative openers delay the point. Start with the point. Flag any transition-style "let's + verb" rather than a genuine invitation to act.
 
----
+### Notability name-dropping
 
-## Quotable one-liners
+- **Outlet stacks:** "cited in The New York Times, BBC, Financial Times..." borrows credibility without saying why any source matters. Use the supplied context for a source that matters. Do not invent interviews or arguments.
+- **Online-presence padding:** "maintains a robust digital presence" or "strong social media presence" is vague praise. Cut it; keep specific accounts or activity the source supplies. Do not invent follower counts.
+- **Coverage by outlet type:** "featured in national outlets, tech publications, and local media" classifies coverage without saying what was reported. Name the outlet and report when supplied; if details are missing, keep meaningful coverage facts and flag the gap. Keep press kits, media pages and policy writing where outlet type is the subject.
+- **Historical analogy stacking:** rapid-fire lists of past technologies or companies ("like the printing press, the telegraph, and the internet") substitute a montage for an argument. Name the one parallel that does analytical work, or cut.
 
-`new` · Tone
+### Vague third-party validation
 
-A standalone line made to sound quotable but carries no actual information essentially pure slide bait. The line is built to be pulled out and read alone (with zero context) as if it were wisdom. Read the examples and tell me what they actually mean. NOTHING.
+An unnamed external authority with a generic superlative: "independent testing confirms", "third-party benchmarks show we lead", "analysts agree", "studies consistently show". Name the source, test and result only when supplied; otherwise flag the gap or cut the claim. Keep checkable validation (a named benchmark, linked report or dated audit).
 
-**Avoid patterns like:**
-- "Story points are a planning tool with no fixed unit."
-- "Every metric that rewards volume punishes leverage."
-- "When everything gets maximum emphasis, nothing has any."
+### Superficial -ing analyses
 
----
+Strings of present participles used as pseudo-analysis: "symbolizing the region's commitment to progress, reflecting decades of investment, and showcasing a new era." Also declarative "meaning-telling": "this represents a broader shift", "the decision symbolizes a commitment to excellence". Replace with supplied facts or cut. A single trailing participle that glosses significance ("The city opened a second rail line in 2019, highlighting its commitment to sustainable growth.") is the same move. Keep a tail that states a concrete consequence ("ensuring that two workers never claim the same job"). Adapted from `Aboudjem/humanizer-skill` P40.
 
-## Forced figurative language
+### Promotional language
 
-`new` · Tone
+Brochure prose such as "nestled within the breathtaking foothills", "a vibrant hub of innovation" or "a thriving ecosystem" adds colour without a concrete claim. Use a plain description grounded in the source, or cut the modifier rather than inventing one.
 
-A forced simile or coined metaphor reached for because it sounds clever rather than because it clarifies anything. Nobody would use this in real life. Opus 5 takes it further and takes a word from your prompt and repurpose it as a metaphor for something totally unrelated.
+### Tradeoff-free promises
 
-**Avoid patterns like:**
-- "Using them as a productivity measure is like tracking your weight loss with a scale that you also control the calibration on."
+A benefit with an attached denial of cost: "Teams can ship faster without sacrificing quality.", "It scales to millions of users without compromising security." The clause reads like a guarantee and gives nothing to check. Name the avoided cost and mechanism when supplied; otherwise cut the clause. Keep concrete objects ("Restart the service without losing data..."), clauses that name the cost and mechanism in the next sentence, and literal contract or procurement clauses.
 
----
+### Formulaic challenges
 
-## Never-ending conclusion
+"Despite challenges, [subject] continues to thrive", "While facing headwinds, the organization remains resilient." This is a non-statement. Name the challenge and response only when the source supplies them; otherwise cut it or flag the gap.
 
-`new` · Composition
+### Speculative scenario openers
 
-The ending stacks clause after clause instead of landing one point like the model is reluctant to actually stop.
+"Imagine a world where...", "Picture a future in which...", "Envision a world where..." The opener lists desirable outcomes instead of making a claim. Cut the scene-setting and keep the source's claim at the same confidence. Keep fiction, a thought experiment with a stated payoff, and instructional "imagine you have a sorted array".
 
-**Avoid patterns like:**
-- "But you can't optimize what you're mismeasuring, and a wrong metric is worse than no metric because it actively steers. If you only change one thing: stop measuring individuals by output volume, start measuring the system's ability to deliver working software, and ask your engineers what's in the way. The last one is free, and it will tell you more in an afternoon than a quarter of velocity charts."
+### False ranges
 
----
+Unrelated extremes paired as a range: "from the Big Bang to dark matter", "from ancient civilizations to modern startups." List actual topics or pick the one that matters.
 
-## Comma-clipped trailing phrase
+### Inline-header lists
 
-`new` · Sentence Structure
+Bullet items start with a bold header that repeats itself: "**Performance:** Performance improved by..." Strip the redundant label and keep the supplied point. Converting to paragraphs requires structural scope.
 
-A short tail hung off a comma to close a sentence instead of landing the point directly. Either a clipped clause finishing the thought sideways or sometimes it's a bare noun or short phrase tacked on as an afterthought. Increasingly common.
+### List-label periods
 
-**Avoid patterns like:**
-- "above the content, and save."
-- "asked forty times, mentoring."
+In bulleted lists where each item leads with a short label, change a period before the explanation to a colon and lowercase the gloss: `- **Intros.** Years of conferences...` becomes `- **Intros:** years of conferences...`. Keep a period when the label is a full sentence, and when a short complete sentence opens an unbolded bullet.
 
----
+### Title case headings
 
-## Synonym cycling
+Use sentence case for subheadings when the surrounding document uses sentence case. Reserve title case for the main title if house style calls for it.
 
-`new` · Word Choice
+### Hyphenated modifier stacking
 
-Refusing to repeat the same noun twice, cycling through synonyms for one referent instead. A dashboard becomes an interface, then a portal, then the analytics hub, all in the same paragraph. Just use one word, stop flexing your vocabulary, it's pointless and you're losing the reader.
+Stacked compound modifiers: "a high-quality, well-architected, future-proof solution." Cut to the modifier that matters. Adapted from `blader/humanizer` P26.
 
-**Avoid patterns like:**
-- "the dashboard ... the interface ... the portal ... the analytics hub"
+### Unnecessary hyphenation
 
----
+Check welded open noun phrases: "research-impact aggregator" becomes "research impact aggregator", "data-source strategy" becomes "data source strategy", "Python-package usage" becomes "Python package usage". Close compounds whose standard form is one word: "code-base" becomes "codebase", "data-set" becomes "dataset", "road-map" becomes "roadmap". Remove attributive hyphens in adverbial or noun uses: "in real-time" becomes "in real time"; keep "real-time analytics", "long-term plan". Preserve established and technical compounds ("high-quality", "open-access", "third-party", "machine-readable", "server-side", "field-normalized", "family-owned"). Spelling varies by dialect and house style.
 
-## Appeal to familiarity
+### Cutoff disclaimers
 
-`new` · Tone
+- **Source-availability hedges:** "While specific details are limited based on available information", "is not widely documented", "in the available sources". Use corrected information only when supplied; otherwise remove the unsupported sentence or flag the gap. Keep checkable statements of what a named source omits ("The 1890 register does not name the owner") and flag inferences drawn from its silence.
+- **Knowledge-cutoff statements:** "As of my last update", "as of my knowledge cutoff", "I don't have access to real-time data." Treat these as artifacts and state what is known or flag the gap.
 
-Asserting canonical or well-known status for a claim, without evidence, to borrow the weight of consensus: "a classic," "famously," "notoriously," "as we all know." The unnamed authority is the reader's own supposed prior knowledge instead of an outside expert.
+### Speculative gap-filling
 
-**Avoid patterns like:**
-- "A classic,"
+Hedged speculation formatted as background: "maintains a relatively low public profile", "is believed to have", "likely began his career in", "appears to have studied". Cut the speculation or use a supplied fact. Keep a hypothesis the writer actually makes ("The router may have failed, but we have not checked it"). Adapted from `blader/humanizer` P21.
 
----
+### Unfilled placeholders
 
-## Promotional language
+Bracketed slot-fillers left in publication-ready prose: `[Your Name]`, `[INSERT SOURCE URL]`, `[Describe the specific section]`, `2025-XX-XX`, `<!-- Add citation if available -->`. Fill with content the user supplies, or flag the missing value. Preserve placeholders in templates and drafts.
 
-`new` · Tone
+### Chatbot citation markup leaks
 
-Almost all AI writing now reads like marketing copy or a travel brochure instead of factual prose, attempting to sell the subject instead of describing it.
+Internal citation tokens leaked from chat UIs: `citeturn0search0`, `contentReference[oaicite:0]{index=0}`, `oai_citation`, `[attached_file:1]`, `grok_card`. Strip every markup token. If the source supplies the intended reference, insert it; otherwise flag the citation gap. Adapted from `Aboudjem/humanizer-skill` P34.
 
-**Avoid patterns like:**
-- "an all-in-one solution that unlocks unprecedented productivity for teams of any size"
-- "a seamless experience that elevates every part of your workflow"
+### AI-tool URL parameters
 
----
+Tracking parameters appended by AI tools: `utm_source=chatgpt.com`, `utm_source=copilot.com`, `utm_source=openai`, `utm_source=claude.ai`, `utm_source=perplexity.ai`, `referrer=grok.com`. Strip the AI-referrer parameter and leave the rest of the query string alone. Adapted from `Aboudjem/humanizer-skill` P35.
 
-## "Where / What / Why" Headers
+### Novelty inflation
 
-`new` · Formatting
+Unsupported novelty claims: "introduced a term", "coined the phrase", "a concept nobody's naming", "a failure mode nobody talks about", "what nobody tells you about". Remove the novelty claim while preserving supported action and experience. When novelty is uncertain, keep the uncertainty or flag the gap. Also flag invented labels coined mid-sentence and never defined ("the supervision paradox", "the exact-head check"); define a term on first use or state the relationship with plain verbs and prepositions. Keep terms defined in context, glossary entries, established domain terms and shared shorthand.
 
-Headings built on a Wh-word, now the default shape the model reaches for whenever it has to name a section, whether an article heading or a slide title. A serious tell on its own, independent of what the content under the heading actually says.
+### Infomercial engagement hooks
 
-**Avoid patterns like:**
-- "Where the market is stuck today"
-- "What we do differently"
-- "What it's worth to you"
+Mid-flow teasers such as "The catch?", "The kicker?", "Here's the thing.", "But here's the kicker:", "The best part?", "Plot twist:", "The result?" Delete the hook and state the thing. Also fake-candid openers "Honestly?", "Look,", "Real talk:", "Let's be honest —": keep them mid-sentence where they are ordinary English, and cut them as standalone staged reveals. Adapted from `Aboudjem/humanizer-skill` P41 and `blader/humanizer` P33.
 
----
+### Launch-copy dramatic introductions
 
-## "Where it actually lives"
+"Enter Flowdesk.", "Meet Flowdesk, your new favorite treasury dashboard", "Say hello to Flowdesk", "Think Notion meets Figma". State what the product is instead: "Flowdesk is a treasury dashboard." Add capabilities or audience only when supplied.
 
-`new` · Word Choice
+### Fake-casual register
 
-Framing the true location or source of something as a physical inhabitance, as a stand-in for a direct answer.
+A staged lowercase-casual social voice: one-word verdict closers ("wild.", "insane.", "unhinged."), stage directions ("*checks notes*", "*chef's kiss*", "*mic drop*"), wink asides ("(yes, really)", "(no, seriously)"), label-prefix openers ("hot take", "fun fact", "pro tip", "PSA", "unpopular opinion"), "because of course it does", and the self-QA volley ("Is it fast? Yes. Is it cheap? Also yes."). Delete the prop and keep the source's observation. Keep them when the writer's established voice relies on them.
 
-**Avoid patterns like:**
-- "where the complexity actually lives"
+### Social endorsement closers
 
----
+A curatorial sign-off on a shared link: "This one is worth your time:", "This one's a must-read:", "Do yourself a favor and read this.", "Save this for later.", "Bookmark this.", "Trust me, you'll want to read this.", "Thank me later." Use a reason or audience only when supplied, then drop the generic call to action or let the link stand alone.
 
-## Collaborative communication
+### Stock reaction framing
 
-`consistent` · Tone
+"What surprised me most", "I was fascinated to discover", "What struck me was", "I was excited to learn", "The most interesting part", and bare headers such as "Interesting part of the project:". Cut the empty frame when it adds nothing; lead with the fact. Keep authentic reactions and rankings even when their rationale is missing, and keep the expectation and reason together when supplied. Also applies to "hit differently" / "hits different".
 
-Claude seems to be speaking French now, who is we? Why does a document that I authored but formatted need its "I"s switched to "we"s? Very contextual, some authors genuinely use we, but it does signal a loss of personal voice, especially in personal material.
+### Lingering-attention claims
 
-**Avoid patterns like:**
-- "We're now equipped to handle whatever comes next."
-- "This gives us a much clearer picture of what's really going on."
-- "As we move forward, our focus shifts to execution."
+"The line I keep coming back to", "I can't stop thinking about this", "this has been rattling around in my head all week". The frame claims duration of attention before a reason exists. Keep it when the sentence says why the thing recurred ("I keep coming back to Hirschman's exit-voice framing because it predicts which engineers quit"). Otherwise delete the frame and open on the point.
 
----
+### False concession structure
 
-## "Not X. Not Y. Just Z."
+"While X is impressive, Y remains a challenge", "Although X has made strides, Y is still an open question." When both halves stay vague, the frame sounds balanced without weighing anything. Preserve every supplied claim, assessment and limitation; cut only the empty balancing language. Keep factual tradeoffs and temporal "while".
 
-`consistent` · Sentence Structure
+### Invented contrast-pair mirroring
 
-Like negative parallelism but tripled up. AI builds tension by negating two or more things before revealing the actual point. Creates a false sense of narrowing down to the truth.
+One half of a contrast is a real term and the other is an invented mirror for symmetry: "False precision rather than genuine accuracy" ("genuine accuracy" is not a real term). Use an actual opposite, or drop the contrast and state the positive claim. "Misleadingly exact rather than more accurate" works because both halves are real descriptions.
 
-**Avoid patterns like:**
-- "Not a bug. Not a feature. A fundamental design flaw."
-- "Not ten. Not fifty. Five hundred and twenty-three lint violations across 67 files."
-- "not recklessly, not completely, but enough"
+### "Less like X, more like Y" reframes
 
----
+"The new dashboard feels less like a report and more like a conversation." The frame claims a change of kind without saying what changed. State what changed when supplied; otherwise cut the frame and keep the plain claim. Keep a single instance followed immediately by the concrete difference, and keep conversation, memoir, essays and fiction that use real comparisons.
 
-## "Here's the kicker"
+### Rhetorical question openers
 
-`consistent` · Tone
+"But what does this mean for developers?", "So why should you care?", "What's next?" used as bare section transitions. State the answer when supplied, cut the empty transition, or leave an open question open.
 
-False suspense transitions that promise a revelation but deliver a point that did NOT need the buildup. The model uses these phrases to manufacture drama before an otherwise completely unremarkable observation LOL.
+### Parenthetical hedging
 
-**Avoid patterns like:**
-- "Here's the thing about AI adoption."
-- "Here's what most people miss about this."
-- "But here's the catch."
+"(and, increasingly, Z)", "(or, more precisely, Y)", "(and perhaps more importantly, W)". If the aside matters, give it its own sentence. If it does not, cut it.
 
----
+### Numbered list inflation
 
-## Fractal summaries
+"Three key takeaways", "Five things to know", "Here are the top seven" when items need neither count nor sequence. Numbered lists are justified when the source has that many discrete, parallel items. Report padding; rebuild only with structural scope.
 
-`rising` · Composition
+### Reasoning chain artifacts
 
-"What I'm going to tell you; what I'm telling you; what I just told you" applied at every level of the document. Every subsection gets a summary. Every section gets a summary. The document itself gets a summary.
+"Let me think step by step", "Breaking this down", "To approach this systematically", "Step 1:", "Here's my thought process", "First, let's consider", "Working through this logically". Cut scaffolding while preserving supplied reasoning. Reordering conclusion and evidence needs structural scope.
 
-**Avoid patterns like:**
-- "In this section, we'll explore... [3000 words later] ...as we've seen in this section."
-- "A conclusion that restates every point already made in the previous 3000 words"
-- "Opens with 'The Paradox of AI Growth', closes with 'The paradox is solvable'"
+### Sycophantic tone
 
----
+"Great question!", "Excellent point!", "You're absolutely right!", "That's a really insightful observation." These reward the asker instead of answering. Remove them entirely.
 
-## Excessive enumeration
+### Narrated candor
 
-`rising` · Paragraph Structure
+Announcing a disclosure instead of disclosing: "Two caveats I would rather flag than let you discover later:", "I want to be upfront:", "To be fully transparent:", "Being honest about the limitations here:". Cut the separable clause about disclosing; say "Two caveats:" and state them. Keep substantive admissions ("I haven't tested this on Windows") and conventional conflict-of-interest disclosures such as "In the interest of full disclosure, I own shares in the company".
 
-Numbered or labeled points dressed up as continuous prose. The model writes what is essentially a listicle but wraps each point in a paragraph that starts with "The first... The second... The third..." to disguise the format. Perhaps you told it to stop generating lists and it decided to do this instead.
+### Acknowledgment loops
 
-**Avoid patterns like:**
-- "The first wall is the absence of a free, scoped API... The second wall is the lack of delegated access... The third wall is the absence of scoped permissions..."
-- "The second takeaway is that... The third takeaway is that... The fourth takeaway is that..."
+"You're asking about", "To answer your question", "That's a great question. The..." restate the prompt before answering. Cut the opener and answer. Also cut a section opening that recaps the previous section when the structure is already clear. Keep orienting references ("To answer your question from Tuesday: the invoice went out on the 3rd") and analytical framing ("The question of whether the effect persists is still open").
 
----
+### Confidence calibration phrases
 
-## Title case headings
+"It's worth noting that", "Interestingly", "Surprisingly", "Importantly", "Significantly", "Notably", "Certainly", "Undoubtedly", "Without a doubt"; also "Here's what's interesting" and persuasive-authority tropes "the real question is", "at its core", "fundamentally", "make no mistake", "the truth is". They tell the reader how to feel or announce depth. Cut them and lead with the substance. Flag by density: one "notably" in a long piece is fine; three in 500 words is stacking.
 
-`consistent` · Formatting
+### Self-labeling significance
 
-Capitalising every word in a heading instead of just the first word and proper nouns. Should've captured this before but I wasn't working on slides and presentation material as frequently to realise!
+After listing items, pointing back at one to label it: "That last move is the contrarian one", "This is the interesting part", "That third bullet is the real story", "Here's where it gets clever." Cut the label and let the explanation do the work. Moving or expanding an item needs structural scope and supplied detail.
 
-**Avoid patterns like:**
-- "Understanding The Impact Of Modern Technology On Society"
+### Dramatized contrast against the crowd
 
----
+"shipped it in 2022, while everyone else was still debating timelines", "built it in a weekend, while the industry wrote think-pieces." The crowd is invented, so the contrast costs nothing. State the supported fact and cut the crowd clause; name competitors only when supplied. Also flag teaser forms "the call most leaders still won't make". Keep literal simultaneity ("she read while everyone else watched the movie").
 
-## "Tapestry" and "Landscape"
+### Wall-of-text replies (missing line breaks)
 
-`consistent` · Word Choice
+In conversational registers, a reply of roughly under 150 words with four or more sentences in one unbroken paragraph is harder to scan. Break at thought boundaries already present in the source. Keep a single dense paragraph in formal long-form registers, docs and deliberate one-paragraph emails.
 
-Overuse of ornate or grandiose nouns where simpler words would do. "Tapestry" is used to describe anything interconnected. "Landscape" is used to describe any field or domain. Other offenders: "paradigm", "synergy", "ecosystem", "framework", "load-bearing" (for important), "gated" (for restricted or conditional). Although some words cycle out of fashion for the models, new ones get introduced e.g. load-bearing, gated, paradigm.
+### Recap-flattery opener
 
-**Avoid patterns like:**
-- "The rich tapestry of human experience..."
-- "Navigating the complex landscape of modern AI..."
-- "The ever-evolving landscape of technology..."
+Replying by summarizing the reader's own work back at them with praise: "Thanks for all the legwork here — the migration script and the rollback plan you worked through are what made this possible." Cut the recap and keep any genuine thanks or substantive response. Do not add agreement or promised comments to replace it.
 
----
+### Excessive structure
 
-## "The X? A Y."
+Too many headings (>3 in under 300 words), too many bullet items (8+ in under 200 words when not list-shaped), formulaic section headers ("Overview", "Key Points", "Summary", "Conclusion", "Introduction") and fragmented headers (a heading followed by a one-line warm-up that restates it). Report during ordinary cleanup; merge, rename or convert only when structural editing is authorized. Keep API parameter lists, ordered instructions and genuine lists. Adapted from `blader/humanizer` P29.
 
-`fading` · Sentence Structure
+### Diff-anchored writing
 
-Self-posed rhetorical questions answered immediately in the next sentence or clause. The model asks a question nobody was asking, then answers it for dramatic effect. Thinks this is the epitome of great writing.
+Documentation or comments narrating a change instead of describing the current thing: "This function was added to replace the previous approach of iterating through all items." Describe current behavior using implementation and rationale already present. If history matters, move it to the changelog, release notes or commit message when scope permits; those versioned documents legitimately narrate change. Adapted from `blader/humanizer` P30.
 
-**Avoid patterns like:**
-- "The result? Devastating."
-- "The worst part? Nobody saw it coming."
-- "The scary part? This attack vector is perfect for developers."
+### Performed-insight phrases
 
----
+Essayist tics that announce profundity: "sit with that for a moment", "that's not nothing", "you already know the answer", "the punchline is", "worth naming", "don't take my word for it", "that's the whole point", "is the entire business model", "that's the part nobody mentions", "the only metric that matters", "X is dead; long live X", "that's why it mattered", sentence-initial "Turns out", and staged discoveries ("the recording turned out to be the least interesting part", "the real story was"). State the source's claim without the announcement. One hit can be style; several in one piece is a tell. Preserve quotation, comedy and a supported argument carried by a "X is dead; long live Y" title.
 
-## Anaphora abuse
+### Negation chains
 
-`fading` · Sentence Structure
+Two or more "no..." items in a row ("No fluff, no filler, no jargon."), stacked "didn't..." clauses ("It didn't ask. It didn't wait."), or negated-then-repeated verb ("Don't call it a pivot. Call it a correction."). Say what the thing is; a chain performs decisiveness. Keep factual inventories ("the endpoint takes no arguments, no headers, and no body") and sequential narration with restated subjects.
 
-Repeating the same sentence opening multiple times in quick succession.
+### Dev-blog boilerplate
 
-**Avoid patterns like:**
-- "They assume that users will pay... They assume that developers will build... They assume that ecosystems will emerge... They assume that..."
-- "They could expose... They could offer... They could provide... They could create... They could let... They could unlock..."
-- "They have built engines, but not vehicles. They have built power, but not leverage. They have built walls, but not doors."
+Developer-marketing slogans: "batteries included", "it just works", "zero config", "sane defaults", "small enough to fit in your head". Name a concrete behavior when the source supplies it; otherwise cut the slogan or flag the missing detail. Keep quoting a product's own tagline or discussing the phrase itself.
 
----
+### Stacked rhetorical questions
 
-## Bold-first bullets
+Two or more questions fired in a row, often fragments after the first: "Do I know how it works? Where it breaks? Which corners it cut?" Keep at most one question and use supplied answers or claims. Keep interviews, FAQs and dialogue.
 
-`fading` · Formatting
+### Same-opener sentence runs
 
-Every bullet point or list item starts with a bolded phrase or sentence. Extremely common in Claude and ChatGPT markdown output. Almost nobody formats lists this way when writing by hand. It's a telltale sign of AI-generated documentation and blog posts and README files (especially with emojis). Eh, this one isn't so bad but it's an immediate spot when scanning a doc, most people use skills to format documents in a specific way so it is fading.
+Three or more consecutive sentences opening on the same word ("Maybe nobody needed it. Maybe it solved the wrong problem. Maybe the timing was off.") or the same skeleton. Deliberate anaphora is a rhetorical device; review a run that is not doing persuasive work. Keep the first, vary or merge the rest. Keep ordinary pronoun-opener narration ("He... He... He...").
 
-**Avoid patterns like:**
-- "Every single bullet point begins with a bold keyword."
-- "**Security**: Environment-based configuration with..."
-- "**Performance**: Lazy loading of expensive resources..."
+### Stranded auxiliary contrast
 
----
+Landing a reversal on a bare auxiliary: "The tool died; the data didn't.", "Reading mostly passed. Writing didn't." One is a fine sentence; as a recurring rhythm it poses as earned insight. Ration it: if the piece already has one, write the next contrast out in full.
 
-## "Think of it as..."
+### Colon into a triple
 
-`fading` · Tone
+A colon opening onto exactly three comma-separated items: "separate ports, processes, and local state." Check whether the content has three parts; if two or four, write that; if items are padding, cut to the one that matters. Weigh it by genre, not per hit; technical three-item lists are often true.
 
-The patronizing analogy. AI constantly reaches for "Think of it as..." or "It's like a..." to simplify concepts. The model defaults to teacher mode and assumes the reader needs a metaphor to understand anything. Often produces analogies that are less clear than the original concept. I kinda miss this, now Claude speaks to you in a completely unintelligible language.
+### Manufactured punchlines and staccato drama
 
-**Avoid patterns like:**
-- "Think of it like a highway system for data."
-- "Imagine it as a Swiss Army knife for your codebase."
+A run of clipped fragments engineered so every beat lands like a quotable closer: "It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone." Keep a fragment that earns its emphasis and fold the rest into ordinary sentences using only supplied subjects, claims and causal links. Do not add a product name, rationale or conclusion the run does not establish. Also flag repeated empty concessions ("Not always. Not perfectly.") when repeated to stage honesty without explaining failure, and repeated setup/reversal punchlines when they replace concrete claims with generic surprise. Keep meaningful concessions, isolated intentional pairs, supported distinctions and intentional comedy. Adapted from `blader/humanizer` P31 and `welttowelt/stop-slop-refined`.
 
----
+### Rhythm and uniformity
 
-## Unicode decoration
+Review structural regularity across a passage: runs of similarly shaped sentences, uniform pacing, symmetrical phrasing and repeated same-size paragraphs. Vary sentence length by clarifying the source, not by imposing word-count bands, adding questions or chopping into fragments. Repeated words are fine when they are the right word; vary only when natural. Preserve first person, opinions, preferences and reactions; their absence is not a finding. Do not over-polish: natural disfluency, idiosyncratic word choices and uneven pacing are part of voice.
 
-`fading` · Formatting
+### Vocabulary diversity (stylometric)
 
-Use of unicode arrows (->), smart/curly quotes, and other special characters that can't be easily typed on a standard keyboard. Real writers typing in a text editor produce straight quotes and -> or =>. Claude in particular loves the -> arrow.
+In pieces over about 200 words, a very low type-token ratio (below 0.40) is worth a second look on general prose where range is expected. Narrow topics, technical reference material and second-language writing legitimately compress vocabulary. Do not thesaurus the text; use specific things and cases already in the source, and repeat a technical term when it is the accurate term.
 
-**Avoid patterns like:**
-- "Input → Processing → Output"
-- "This leads to better outcomes → which means higher engagement"
-- "“Smart quotes” instead of straight "quotes" that you’d actually type"
+### Paragraph-reshuffle immunity (structure test)
 
----
+Can you swap two body paragraphs without breaking the piece? If order does not matter, the piece is a list of points rather than an argument that builds. Report the structural diagnosis during ordinary cleanup. Reorder paragraphs or convert to a list only when scope permits restructuring, using supplied relationships. Adapted from `Aboudjem/humanizer-skill` P38.
 
-## Rapid-fire historical analogies
+### Treadmill effect / low information density (content test)
 
-`fading` · Composition
+Read each paragraph and ask what is actually new. The failure restates the premise in fresh words instead of advancing it; a large cut loses no information. Compare the conclusion with the opening and each section with the previous one. Point to repeated claims that add no result, example or qualification. Keep useful recaps and summaries the genre requires. Substantial condensation needs broad structural scope. Adapted from `Aboudjem/humanizer-skill` P43.
 
-ESPECIALLY COMMON IN TECHNICAL WRITING. Rapid-fire listing of historical companies or tech revolutions to build false authority.
+### When to rewrite from scratch vs. patch
 
-**Avoid patterns like:**
-- "Apple didn't build Uber. Facebook didn't build Spotify. Stripe didn't build Shopify. AWS didn't build Airbnb."
-- "Every major technological shift -- the web, mobile, social, cloud -- followed the same pattern."
-
----
-
-## "Imagine a world where..."
-
-`fading` · Tone
-
-The classic AI invitation to futurism. To sell the argument usually begins with "Imagine" followed by a list of wonderful things that will happen if the reader agrees with the premise.
-
-**Avoid patterns like:**
-- "Imagine a world where every tool you use -- your calendar, your inbox, your documents, your CRM, your code editor -- has a quiet intelligence behind it..."
-
----
-
-## False vulnerability
-
-`fading` · Tone
-
-Simulated self-awareness or honesty that reads as performative. The model pretends to break the fourth wall or admit a bias, creating a false sense of authenticity. Real vulnerability is specific and uncomfortable; AI vulnerability is polished and risk-free!!!!
-
-**Avoid patterns like:**
-- "And yes, I'm openly in love with the platform model"
-- "And yes, since we're being honest: I'm looking at you, OpenAI, Google, Anthropic, Meta"
-- "This is not a rant; it's a diagnosis"
-
----
-
-## False ranges
-
-`fading` · Sentence Structure
-
-Using "from X to Y" constructions where X and Y aren't on any real scale. In legitimate use, "from X to Y" implies a spectrum with a meaningful middle. AI uses it as a jarring way to list two loosely related things.
-
-**Avoid patterns like:**
-- "From innovation to implementation to cultural transformation."
-- "From the singularity of the Big Bang to the grand cosmic web."
-- "From problem-solving and tool-making to scientific discovery, artistic expression, and technological innovation."
-
----
-
-## The "Serves As" dodge
-
-`fading` · Word Choice
-
-Replacing simple "is" or "are" with pompous alternatives like "serves as", "stands as", "marks", or "represents". AI avoids basic copulas because its repetition penalty pushes it toward fancier constructions (I've studied this!).
-
-**Avoid patterns like:**
-- "The building serves as a reminder of the city's heritage."
-- "Gallery 825 serves as LAAA's exhibition space for contemporary art."
-- "The station marks a pivotal moment in the evolution of regional transit."
-
----
-
-## One-point dilution
-
-`fading` · Composition
-
-Making a single argument and restating it in 10 different ways across thousands of words. The model pads a simple thesis to feel "comprehensive" by rephrasing the same idea with different metaphors, examples, and framings. An 800-word argument becomes 4000 words of circular repetition.
-
-**Avoid patterns like:**
-- "The same point, restated eight ways across 4000 words."
-- "Each section rephrases the thesis with a different metaphor but adds nothing new"
-
----
-
-## Content duplication
-
-`fading` · Composition
-
-Repeating entire sections or paragraphs verbatim within the same piece. This happens when the model loses track of what it has already written, especially in longer pieces. A dead giveaway of unedited AI output. Less common nowadays thanks to 1M context windows.
-
-**Avoid patterns like:**
-- "The same section appeared twice, word-for-word identical."
-- "Paragraph 3 and paragraph 17 are the same sentence reworded"
-
----
-
-## "Delve" and friends
-
-`fading` · Word Choice
-
-Used to be the most infamous AI tell. "Delve" went from an uncommon English word to appearing in a staggering percentage of AI-generated text. Part of a family of overused AI vocabulary including "certainly", "utilize", "leverage" (as a verb), "robust", "streamline", and "harness".
-
-**Avoid patterns like:**
-- "Let's delve into the details..."
-- "Delving deeper into this topic..."
-- "We certainly need to leverage these robust frameworks..."
-
----
-
-## "It's worth noting"
-
-`fading` · Sentence Structure
-
-Filler transitions that signal nothing. AI uses these phrases to introduce new points without actually connecting them to the previous argument. Also includes: "It bears mentioning", "Importantly", "Interestingly", "Notably".
-
-**Avoid patterns like:**
-- "It's worth noting that this approach has limitations."
-- "Importantly, we must consider the broader implications."
-- "Interestingly, this pattern repeats across industries."
-
----
-
-## "Let's break this down"
-
-`fading` · Tone
-
-The pedagogical voice that assumes the reader needs hand-holding. AI defaults to a teacher-student dynamic even when writing for expert audiences. Also includes: "Let's unpack this", "Let's explore", "Let's dive in".
-
-**Avoid patterns like:**
-- "Let's break this down step by step."
-- "Let's unpack what this really means."
-- "Let's explore this idea further."
-
----
-
-## Superficial analyses
-
-`fading` · Sentence Structure
-
-Adding ("-ing") onto the end of a sentence to inject shallow analysis that says nothing. The model attaches significance, legacy, or broader meaning to mundane facts using phrases like "highlighting its importance", "reflecting broader trends", or "contributing to the development of...".
-
-**Avoid patterns like:**
-- "contributing to the region's rich cultural heritage"
-- "This etymology highlights the enduring legacy of the community's resistance and the transformative power of unity in shaping its identity."
-- "underscoring its role as a dynamic hub of activity and culture"
-
----
-
-## "Despite its challenges..."
-
-`fading` · Composition
-
-The rigid formula where AI acknowledges problems only to immediately dismiss them. Always follows the same flow: "Despite its [positive words], [subject] faces challenges..." then ends with "Despite these challenges, [optimistic conclusion].".
-
-**Avoid patterns like:**
-- "Despite these challenges, the initiative continues to thrive."
-- "Despite its industrial and residential prosperity, Goonga faces challenges typical of urban areas."
-- "Despite their promising applications, pyroelectric materials face several challenges that must be addressed for broader adoption."
-
----
-
-## Signposted conclusion
-
-`consistent` · Composition
-
-Explicitly announcing the conclusion with "In conclusion", "To sum up", or "In summary". Competent writing doesn't need to tell you it's concluding, it's obvious and the reader can feel it. AI signals its structural moves because it's following a template, not writing organically, it doesn't know when its actually going to end.
-
-**Avoid patterns like:**
-- "In conclusion, the future of AI depends on..."
-- "To sum up, we've explored three key themes..."
-- "In summary, the evidence suggests..."
-
----
-
-Remember: any of these patterns used once might be fine. The problem is when
-multiple tropes appear together or when a single trope is used repeatedly.
-Write like a human: varied, imperfect, specific.
+Five or more justified vocabulary findings across multiple categories, three or more distinct pattern categories, and uniform sentence or paragraph structure can support a structural diagnosis. Report that diagnosis during ordinary cleanup and patch only the authorized spans. Rebuild from the source's core point only when the user explicitly permits broad restructuring; pattern density does not grant permission or prove authorship.

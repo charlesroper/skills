@@ -13,3 +13,8 @@ Five canonical triage roles mapped 1:1 to GitHub labels. See `docs/agents/triage
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` + `docs/adr/`). See `docs/agents/domain.md`.
+
+### AI writing pattern reference
+
+When refreshing `writing-well/references/tropes.md` from upstream
+`avoid-ai-writing`, follow `docs/agents/update-tropes.md`.

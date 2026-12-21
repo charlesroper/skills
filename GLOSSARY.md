@@ -29,8 +29,12 @@ An 80% implementation of the ASD-STE100 Simplified Technical English standard fo
 _Avoid_: Full ASD-STE100, simplified English, caveman mode
 
 **Editorial Pipeline**:
-The two-stage writing workflow where Stage 1 drafts and structures content (`writing-well`, `ste-80`, `project-narrative`, or `cbeams-git-commit-messages`) and Stage 2 applies the Sub-Editor Gate (`style-guardian` and `tropes`).
+The two-stage writing workflow where Stage 1 drafts and structures content (`writing-well`, `ste-80`, `project-narrative`, or `cbeams-git-commit-messages`) and Stage 2 applies the Sub-Editor Gate (`style-guardian`).
 _Avoid_: Writing chain, post-processing pass
+
+**AI Writing Pattern Reference**:
+The adapted catalogue of AI writing patterns in `writing-well/references/tropes.md`, consulted during Stage 1 drafting and verification; it is not a standalone Stage 2 gate.
+_Avoid_: Tropes skill, Stage 2 tropes
 
 **Sub-Editor Gate**:
 Stage 2 of the Editorial Pipeline, which enforces house spelling, typography (such as spaced en-dashes ` – ` over em-dashes `—`), capitalisation, number formatting, and trope removal while preserving the draft's structure and argument.

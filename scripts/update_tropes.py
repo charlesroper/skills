@@ -3,160 +3,218 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Check for updates to the tropes.fyi catalogue and refresh the local copy.
+"""Check avoid-ai-writing for upstream changes on demand.
 
-The catalogue is published as a data URI inside the tropes.fyi home page. This
-script extracts it, compares it with references/tropes.md and reports which
-patterns were added or removed. It writes only when asked, so an upstream
-rewrite never lands unreviewed.
-
-Runs on Windows, macOS and Linux with the Python standard library alone.
+Reads the recorded upstream version and commit from
+writing-well/references/tropes.md, downloads upstream SKILL.md and
+references/patterns.md at the recorded commit and at a target ref, and prints
+what changed. Never edits our adapted reference.
 
 Usage:
-    python scripts/update_tropes.py                    # Check and report, write nothing
-    python scripts/update_tropes.py --write            # Write when different
-    python scripts/update_tropes.py --from-html page.html --check
-    python scripts/update_tropes.py --out path/tropes.md --write
+    python scripts/update_tropes.py
+    python scripts/update_tropes.py --ref v3.43.0
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime as dt
-import html
+import difflib
+import hashlib
+import json
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-PAGE_URL = "https://tropes.fyi/"
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+REPO = "conorbronsdon/avoid-ai-writing"
+FILES = ("SKILL.md", "references/patterns.md")
+DEFAULT_REFERENCE = (
+    Path(__file__).resolve().parent.parent
+    / "writing-well"
+    / "references"
+    / "tropes.md"
 )
-DEFAULT_OUT = (
-    Path(__file__).resolve().parent.parent / "writing-well" / "references" / "tropes.md"
-)
-
-DATA_URI = re.compile(r'href="(data:text/markdown[^"]+)"')
-HEADING = re.compile(r"^##\s+(.+)$", re.MULTILINE)
-ENTITY = re.compile(r"&#x27;|&#39;")
-
-# The v2 catalogue carries 49 patterns. A smaller result means the page changed
-# shape and the extraction is no longer trustworthy.
-MIN_PATTERNS = 40
+HEADING = re.compile(r"^(#{2,4})\s+(.+?)\s*$")
+VERSION = re.compile(r"^version:\s*[\"']?([^\"'\s]+)", re.MULTILINE)
+COMMIT = re.compile(r"\b([0-9a-f]{40})\b")
 
 
-def fetch(url: str) -> str:
-    """Return the page text, decoded as UTF-8."""
-    request = Request(url, headers={"User-Agent": USER_AGENT})
+def read_snapshot(path: Path) -> tuple[str, str]:
+    """Return the upstream version and commit recorded in the reference."""
+    text = path.read_text(encoding="utf-8")
+    line = next((line for line in text.splitlines() if REPO in line), "")
+    version_match = re.search(r"\bv([0-9][^\s,)]*)", line)
+    commit_match = COMMIT.search(line)
+    if not version_match or not commit_match:
+        raise ValueError(f"{path}: cannot read upstream version and commit from header")
+    return version_match.group(1), commit_match.group(1)
+
+
+def fetch_text(url: str) -> str:
+    """Fetch a URL as UTF-8 text."""
+    headers = {"User-Agent": "charlesroper-skills-update-tropes"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if "api.github.com" in url and token:
+        headers["Authorization"] = f"Bearer {token}"
+    if "api.github.com" in url:
+        headers["Accept"] = "application/vnd.github+json"
+    request = Request(url, headers=headers)
     with urlopen(request, timeout=30) as response:
-        raw = response.read()
-    return raw.decode("utf-8", errors="replace")
+        return response.read().decode("utf-8", errors="replace")
 
 
-def extract(page: str) -> str:
-    """Return the Markdown catalogue held in the page's data URI."""
-    match = DATA_URI.search(page)
-    if not match:
-        raise ValueError("no data:text/markdown link found in the page")
-    payload = match.group(1).split(",", 1)[1]
-    text = unquote(payload)
-    text = ENTITY.sub("'", text)
-    text = html.unescape(text)
-    if not text.endswith("\n"):
-        text += "\n"
-    return text.replace("\r\n", "\n")
+def resolve_commit(ref: str) -> str:
+    """Return the full commit SHA for a branch, tag or SHA."""
+    if re.fullmatch(r"[0-9a-f]{40}", ref):
+        return ref
+    url = f"https://api.github.com/repos/{REPO}/commits/{quote(ref, safe='/')}"
+    payload = fetch_text(url)
+    try:
+        return json.loads(payload)["sha"]
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"cannot resolve ref {ref!r} to a commit") from error
 
 
-def normalise(text: str) -> str:
-    """Return the text with a single trailing newline and no carriage returns."""
-    body = text.replace("\r\n", "\n").rstrip("\n")
-    return body + "\n" if body else ""
+def raw_url(commit: str, path: str) -> str:
+    return f"https://raw.githubusercontent.com/{REPO}/{commit}/{path}"
 
 
-def headings(text: str) -> list[str]:
-    """Return the pattern headings in document order."""
-    return [h.strip() for h in HEADING.findall(text)]
+def skill_version(skill_text: str, fallback: str) -> str:
+    match = VERSION.search(skill_text)
+    return match.group(1) if match else fallback
 
 
-def report(local: str, remote: str) -> bool:
-    """Print the difference between the local and remote catalogues.
+def heading_sections(text: str) -> dict[str, str]:
+    """Map each level-2 to level-4 heading to its body text."""
+    sections: dict[str, str] = {}
+    current: str | None = None
+    lines: list[str] = []
+    for line in text.splitlines():
+        match = HEADING.match(line)
+        if match:
+            if current is not None:
+                sections[current] = "\n".join(lines).strip()
+            level = len(match.group(1))
+            current = ("#" * level) + " " + match.group(2)
+            lines = []
+        elif current is not None:
+            lines.append(line)
+    if current is not None:
+        sections[current] = "\n".join(lines).strip()
+    return sections
 
-    Returns True when the two differ.
-    """
-    if local == remote:
-        print("Catalogue is current: %d patterns, %d lines." % (
-            len(headings(local)), len(local.splitlines())))
+
+def classify_changes(old: str, new: str) -> dict[str, list[str]]:
+    """Return added, removed and changed headings between two catalogues."""
+    old_sections = heading_sections(old)
+    new_sections = heading_sections(new)
+    added = sorted(set(new_sections) - set(old_sections))
+    removed = sorted(set(old_sections) - set(new_sections))
+    changed = sorted(
+        heading
+        for heading in set(old_sections) & set(new_sections)
+        if hashlib.sha256(old_sections[heading].encode()).digest()
+        != hashlib.sha256(new_sections[heading].encode()).digest()
+    )
+    return {"added": added, "removed": removed, "changed": changed}
+
+
+def save_review_files(commit: str, files: dict[str, tuple[str, str]]) -> Path:
+    """Write old and new upstream files and unified diffs to a temp directory."""
+    out = Path(tempfile.mkdtemp(prefix=f"avoid-ai-writing-{commit[:7]}-"))
+    for path, (old_text, new_text) in files.items():
+        stem = path.replace("/", "-")
+        (out / f"{stem}.old").write_text(old_text, encoding="utf-8")
+        (out / f"{stem}.new").write_text(new_text, encoding="utf-8")
+        diff = difflib.unified_diff(
+            old_text.splitlines(keepends=True),
+            new_text.splitlines(keepends=True),
+            fromfile=f"old/{path}",
+            tofile=f"new/{path}",
+        )
+        (out / f"{stem}.diff").write_text("".join(diff), encoding="utf-8")
+    return out
+
+
+def report(
+    old_version: str,
+    old_commit: str,
+    target_version: str,
+    target_commit: str,
+    files: dict[str, tuple[str, str]],
+) -> bool:
+    """Print the upstream report. Return True when reference files changed."""
+    changed_files = [path for path, (old, new) in files.items() if old != new]
+    print(f"Snapshot: v{old_version} @ {old_commit}")
+    print(f"Target:   v{target_version} @ {target_commit}")
+    if not changed_files:
+        print("Upstream files match the recorded snapshot.")
+        print("No reference update needed.")
         return False
-
-    old, new = headings(local), headings(remote)
-    added = [h for h in new if h not in old]
-    removed = [h for h in old if h not in new]
-
-    print("Catalogue differs: local %d patterns, remote %d patterns." % (
-        len(old), len(new)))
-    for label, items in (("added", added), ("removed", removed)):
-        for item in items:
-            print("  %s: %s" % (label, item))
-    if not added and not removed:
-        print("  text changed, no pattern added or removed")
+    for path in FILES:
+        old_text, new_text = files[path]
+        if old_text == new_text:
+            print(f"{path}: unchanged")
+            continue
+        print(f"{path}: changed")
+        if path == "references/patterns.md":
+            changes = classify_changes(old_text, new_text)
+            for label in ("added", "removed", "changed"):
+                items = changes[label]
+                print(f"  {label.capitalize()} headings: {len(items)}")
+                for heading in items:
+                    print(f"    - {heading}")
+    out = save_review_files(target_commit, files)
+    print(f"Files and diffs: {out}")
+    print("Update writing-well/references/tropes.md after review, then record the")
+    print("new version and commit in its header.")
     return True
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check tropes.fyi for catalogue updates.")
-    parser.add_argument("--write", action="store_true",
-                        help="write the remote catalogue when it differs")
-    parser.add_argument("--check", action="store_true",
-                        help="report only, never write (the default)")
-    parser.add_argument("--from-html", type=Path, metavar="PATH",
-                        help="read the page from a saved file instead of the web")
-    parser.add_argument(
-        "--out",
-        type=Path,
-        default=DEFAULT_OUT,
-        help="local catalogue path (default: writing-well/references/tropes.md)",
+        description="Check avoid-ai-writing for upstream changes on demand."
     )
-    parser.add_argument("--url", default=PAGE_URL,
-                        help="page to fetch (default: %(default)s)")
+    parser.add_argument(
+        "--ref",
+        default="main",
+        help="upstream branch, tag or commit to compare (default: main)",
+    )
+    parser.add_argument(
+        "--reference",
+        type=Path,
+        default=DEFAULT_REFERENCE,
+        help="our adapted reference file (default: writing-well/references/tropes.md)",
+    )
     args = parser.parse_args()
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     try:
-        page = (args.from_html.read_text(encoding="utf-8")
-                if args.from_html else fetch(args.url))
-        remote = extract(page)
-    except Exception as error:  # noqa: BLE001 - report, never traceback at the user
-        print("Could not read the catalogue: %s" % error, file=sys.stderr)
-        print("The local copy is unchanged.", file=sys.stderr)
+        old_version, old_commit = read_snapshot(args.reference)
+        target_commit = resolve_commit(args.ref)
+        if target_commit == old_commit:
+            print(f"Snapshot is current: v{old_version} @ {old_commit}")
+            return 0
+        files: dict[str, tuple[str, str]] = {}
+        for path in FILES:
+            old_text = fetch_text(raw_url(old_commit, path))
+            new_text = fetch_text(raw_url(target_commit, path))
+            files[path] = (old_text, new_text)
+        new_version = skill_version(files["SKILL.md"][1], "unknown")
+        changed = report(
+            old_version, old_commit, new_version, target_commit, files
+        )
+        return 1 if changed else 0
+    except (HTTPError, URLError, TimeoutError, ValueError, OSError) as error:
+        print(f"Could not check upstream: {error}", file=sys.stderr)
+        print("The reference file is unchanged.", file=sys.stderr)
         return 2
-
-    if len(headings(remote)) < MIN_PATTERNS:
-        print("Page parsed but %d patterns is below the %d expected. "
-              "Treating the page as changed and leaving the local copy alone."
-              % (len(headings(remote)), MIN_PATTERNS), file=sys.stderr)
-        return 2
-
-    out = args.out
-    local = out.read_text(encoding="utf-8") if out.exists() else ""
-    differs = report(normalise(local), normalise(remote))
-
-    if not differs or args.check or not args.write:
-        if differs:
-            print("Run again with --write to update %s." % out)
-        return 0 if not differs else 1
-
-    out.parent.mkdir(parents=True, exist_ok=True)
-    text = normalise(remote)
-    out.write_text(text, encoding="utf-8", newline="\n")
-    print("Wrote %s (%d lines, snapshot %s)." % (
-        out, len(text.splitlines()), dt.date.today().isoformat()))
-    return 0
 
 
 if __name__ == "__main__":

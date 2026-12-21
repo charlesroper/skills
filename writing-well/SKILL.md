@@ -17,7 +17,7 @@ Write and edit human-centred prose, documentation, web pages and interface copy.
    *Completion: Surface, Reader Job and voice stance are explicit.*
 2. **Load the active Surface playbook.** Read the matching file under `references/` (or multiple files when a task spans Surfaces, such as a web-rendered `README.md` or a guide containing CLI error strings). *Completion: Every relevant Surface playbook in `references/` is loaded into context.*
 3. **Draft or edit.** Apply the **Universal Core** below alongside the loaded Surface playbook. *Completion: Every section, paragraph, heading or UI string serves the Reader Job and obeys both the Universal Core and the Surface playbook.*
-4. **Verify and deliver.** Check the draft against the Surface playbook's pre-delivery checklist and `## Avoid AI writing tropes` below (reading [`references/tropes.md`](./references/tropes.md) when any passage feels generated). Deliver the text directly without preamble. *Completion: Zero ungrounded concepts, zero clutter words and zero AI writing tropes remain.*
+4. **Verify and deliver.** Check the draft against the Surface playbook's pre-delivery checklist and the P0/P1 rules in [`references/tropes.md`](./references/tropes.md). Load `references/tropes.md` when a passage feels generated or when you cannot name why it reads poorly; the file also holds the quick triage and full pattern catalogue. Deliver the text directly without preamble. *Completion: Zero ungrounded concepts, zero clutter words and zero P0/P1 AI writing patterns remain.*
 
 ## Core behaviour and trust boundaries
 
@@ -55,22 +55,3 @@ Apply these rules across every Surface:
 
 **After:**
 > To recover automatically when a connection drops, open **Settings**, then **Network**, set **Connection Mode** to **Automatic**, and click **Save**.
-
-## Avoid AI writing tropes
-
-These patterns make technical writing sound generated. Check the draft against them before you deliver it.
-
-- Do not frame a point as "It is not X, it is Y", or as "X does not just Y, it Z". State the claim.
-- Do not use an em-dash for drama. Use a full stop, a colon, or a comma with a conjunction.
-- Do not use a fragment as a standalone paragraph for emphasis.
-- Do not open the last paragraph with "In conclusion", "To sum up" or "In summary".
-- Do not recap a subsection, then the section, then the document. Say it once.
-- Cut "It is worth noting", "Importantly", "Interestingly" and "Notably".
-- Do not turn a small technical choice into a claim about the industry.
-- One three-part list in a document is the ceiling.
-- Do not bolt an "-ing" clause onto a sentence to add significance, as in "highlighting its importance".
-- Do not open every bullet with a bold lead-in when writing continuous prose or narratives. Bold a term when the reader needs to scan for it (such as reference terms, parameter lists, or subsystem catalogues).
-- Capitalise the first word and proper nouns only in a heading.
-- Use `->` instead of an arrow character, and straight quotes instead of curly quotes.
-
-The full catalogue of 49 patterns, with examples, sits in [references/tropes.md](./references/tropes.md). Read it when a draft feels off and you cannot name the reason. Recorded 31 October 2026 from [tropes.fyi](https://tropes.fyi) v2.

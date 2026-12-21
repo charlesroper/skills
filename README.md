@@ -41,7 +41,7 @@ From the target repository root:
 ## Skills in this repo
 
 - `alt-text`: Write, review and audit alt text for content images in web pages, documentation, CMS content and email, using W3C, WHATWG, WebAIM and GOV.UK guidance.
-- `writing-well`: Context-aware writing and editing across four surfaces: longform prose, technical docs and READMEs, web and content design, and UX and microcopy. Grounded in William Zinsser's *On Writing Well* and modern content design practice, with a catalogue of AI writing tropes to avoid.
+- `writing-well`: Context-aware writing and editing across four surfaces: longform prose, technical docs and READMEs, web and content design, and UX and microcopy. Grounded in William Zinsser's *On Writing Well* and modern content design practice, with an adapted catalogue of AI writing patterns from `avoid-ai-writing`.
 - `ste-80`: Write and edit operational software documentation, runbooks, CLI flag specifications, API guides and troubleshooting steps. Implements 80% of ASD-STE100 (Simplified Technical English).
 - `cbeams-git-commit-messages`: Git commit message guidelines based on Chris Beams' rules, with repository policy and lint configuration taking precedence.
 - `maintainable-css`: Apply Modern MaintainableCSS (Adam Silver's MaintainableCSS augmented with `@layer`, custom properties, `@container` and `:where()`) to author, refactor and review modular HTML and CSS.
