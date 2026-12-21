@@ -17,7 +17,7 @@ Write and edit human-centred prose, documentation, web pages and interface copy.
    *Completion: Surface, Reader Job and voice stance are explicit.*
 2. **Load the active Surface playbook.** Read the matching file under `references/` (or multiple files when a task spans Surfaces, such as a web-rendered `README.md` or a guide containing CLI error strings). *Completion: Every relevant Surface playbook in `references/` is loaded into context.*
 3. **Draft or edit.** Apply the **Universal Core** below alongside the loaded Surface playbook. *Completion: Every section, paragraph, heading or UI string serves the Reader Job and obeys both the Universal Core and the Surface playbook.*
-4. **Verify and deliver.** Check the draft against the Surface playbook's pre-delivery checklist and the P0/P1 rules in [`references/tropes.md`](./references/tropes.md). Load `references/tropes.md` when a passage feels generated or when you cannot name why it reads poorly; the file also holds the quick triage and full pattern catalogue. Deliver the text directly without preamble. *Completion: Zero ungrounded concepts, zero clutter words and zero P0/P1 AI writing patterns remain.*
+4. **Verify and deliver.** Check the draft against the Surface playbook's pre-delivery checklist and the quick-triage P0/P1 rules in [`references/tropes.md`](./references/tropes.md). Load `references/tropes.md` when a passage feels generated or when you cannot name why it reads poorly; the file also holds the full pattern catalogue. Deliver the text directly without preamble. *Completion: Zero ungrounded concepts, zero clutter words and zero P0/P1 findings from the quick triage remain.*
 
 ## Core behaviour and trust boundaries
 

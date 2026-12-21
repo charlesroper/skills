@@ -8,8 +8,8 @@ All notable changes to this repository are documented in this file.
 
 - `writing-well`: Replace the tropes.fyi catalogue with a concise reference
   adapted from `conorbronsdon/avoid-ai-writing` v3.42.0, record the snapshot
-  commit, add MIT attribution in `THIRD_PARTY_NOTICES.md`, and replace the
-  weekly sync workflow with on-demand upstream fetch and review via
+  commit, add MIT attribution in `writing-well/THIRD_PARTY_NOTICES.md`, and
+  replace the weekly sync workflow with on-demand upstream fetch and review via
   `scripts/update_tropes.py` and `docs/agents/update-tropes.md`.
 - `writing-well`: Remove the duplicated inline trope checklist from `SKILL.md`;
   step 4 now points to the P0/P1 triage and full catalogue in

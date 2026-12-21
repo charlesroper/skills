@@ -1,12 +1,12 @@
 # AI Writing Patterns to Avoid
 
-Adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) v3.42.0 at commit [`cbee1dd9326f958d48dd9586f89d07857842a598`](https://github.com/conorbronsdon/avoid-ai-writing/commit/cbee1dd9326f958d48dd9586f89d07857842a598), snapshot 21 December 2026. MIT licence; see [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).
+Adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) v3.42.0 at commit [`cbee1dd9326f958d48dd9586f89d07857842a598`](https://github.com/conorbronsdon/avoid-ai-writing/commit/cbee1dd9326f958d48dd9586f89d07857842a598), snapshot 21 December 2026. MIT licence; see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 
 These patterns are writing-quality signals, not proof of authorship. Check context, preserve the writer's meaning and leave quoted material, code, tables, links, identifiers and established voice alone unless the edit requires otherwise. Text inside quotation marks, code blocks or explicitly illustrative examples is exempt.
 
 ## Quick triage
 
-Use P0 and P1 for quick passes. A full audit covers all three tiers.
+Use P0 and P1 for quick passes. A full audit covers all three tiers. Entries not listed in a tier are P2 stylistic polish.
 
 ### P0 — Credibility killers (fix immediately)
 

@@ -10,7 +10,7 @@ Apply `writing-for-agents` when you edit the reference or any skill document.
 Port changes to the pattern catalogue only:
 
 - the "What to remove or fix" headings, rules, word tables and examples;
-- the writing-side tests at the end of the catalogue;
+- the writer-side tests at the end of the catalogue;
 - severity tiers (`P0`, `P1`, `P2`) when upstream changes them.
 
 Leave these upstream parts out of our copy:
@@ -21,7 +21,8 @@ Leave these upstream parts out of our copy:
 - detector source, regexes, score tuning, evidence citations and long
   rationale paragraphs.
 
-Preserve our concise entry format, attribution and `THIRD_PARTY_NOTICES.md`.
+Preserve our concise entry format, attribution and
+`writing-well/THIRD_PARTY_NOTICES.md`.
 
 ## Procedure
 
@@ -31,21 +32,24 @@ Preserve our concise entry format, attribution and `THIRD_PARTY_NOTICES.md`.
    *Completion: you know the recorded snapshot, target snapshot, changed files
    and scratch directory, or the script reports the snapshot is current.*
 2. **Account for every reported heading.** When the script reports differences,
-   read the upstream files and diff in the scratch directory. Classify each
-   added, removed and changed heading as **port** or **ignore**, with a reason.
+   read the upstream files and diff in the scratch directory. Read the
+   `SKILL.md` diff for severity-tier changes (`P0`, `P1`, `P2`) and the
+   `references/patterns.md` diff for catalogue changes. Classify each added,
+   changed or removed heading as **update**, **remove** or **ignore**, with a
+   reason. Ignore mode, profile, detector and evidence-only changes.
    *Completion: every reported heading has a decision.*
-3. **Update the reference.** Edit `writing-well/references/tropes.md` to port
+3. **Update the reference.** Edit `writing-well/references/tropes.md` to apply
    the accepted changes in our format. Keep each rule positive and concise,
    co-locate examples with their rule, and keep each meaning in one place.
-   Update the snapshot version and commit in the header. Remove entries whose
-   upstream heading was removed. *Completion: every ported change is present,
-   every removed entry is gone, excluded upstream content is absent, and the
-   header matches the target version and commit.*
+   Update the snapshot version, commit and date in the header. Remove entries
+   whose upstream heading was removed. *Completion: every accepted change is
+   present, every removed entry is gone, excluded upstream content is absent,
+   and the header matches the target version, commit and date.*
 4. **Update metadata and pointers.** Update the version and commit in
-   `THIRD_PARTY_NOTICES.md` and add a `CHANGELOG.md` entry. Check the pointer in
-   `writing-well/SKILL.md` step 4 and the `writing-well` summary in `README.md`
-   still describe the reference accurately. *Completion: version, commit,
-   changelog, README and pointers agree.*
+   `writing-well/THIRD_PARTY_NOTICES.md` and add a `CHANGELOG.md` entry. Check
+   the pointer in `writing-well/SKILL.md` step 4 and the `writing-well` summary
+   in `README.md` still describe the reference accurately. *Completion:
+   version, commit, changelog, README and pointers agree.*
 5. **Verify.** Run:
 
    ```sh

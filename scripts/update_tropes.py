@@ -11,8 +11,8 @@ references/patterns.md at the recorded commit and at a target ref, and prints
 what changed. Never edits our adapted reference.
 
 Usage:
-    python scripts/update_tropes.py
-    python scripts/update_tropes.py --ref v3.43.0
+    python3 scripts/update_tropes.py
+    python3 scripts/update_tropes.py --ref v3.43.0
 """
 
 from __future__ import annotations
@@ -161,13 +161,12 @@ def report(
             print(f"{path}: unchanged")
             continue
         print(f"{path}: changed")
-        if path == "references/patterns.md":
-            changes = classify_changes(old_text, new_text)
-            for label in ("added", "removed", "changed"):
-                items = changes[label]
-                print(f"  {label.capitalize()} headings: {len(items)}")
-                for heading in items:
-                    print(f"    - {heading}")
+        changes = classify_changes(old_text, new_text)
+        for label in ("added", "removed", "changed"):
+            items = changes[label]
+            print(f"  {label.capitalize()} headings: {len(items)}")
+            for heading in items:
+                print(f"    - {heading}")
     out = save_review_files(target_commit, files)
     print(f"Files and diffs: {out}")
     print("Update writing-well/references/tropes.md after review, then record the")
