@@ -73,6 +73,7 @@ skills/
       maintainable-css-manual.md
   writing-well/
     SKILL.md
+    THIRD_PARTY_NOTICES.md
     references/
       longform-prose.md
       technical-docs.md

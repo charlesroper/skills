@@ -12,7 +12,7 @@ Configure the repository Editorial Pipeline in `AGENTS.md` or `CLAUDE.md` to rou
 
 Establish clear, context-aware routing for repository writing tasks by scaffolding a two-stage Editorial Pipeline:
 - **Stage 1 (Drafting):** Directs drafting to specialist skills based on Surface and Reader Job.
-- **Stage 2 (Sub-Editor Gate):** Passes drafted copy through `style-guardian` for style, typography and trope compliance before final delivery (commit messages are exempt).
+- **Stage 2 (Sub-Editor Gate):** Passes drafted copy through `style-guardian` for house style, typography, capitalisation and grammar before final delivery (commit messages are exempt).
 
 ## Procedure
 
@@ -43,7 +43,6 @@ Route drafting to the active specialist skill based on Surface and Reader Job:
 Run all drafted prose, documentation and copy through `style-guardian` before delivery (commit messages are exempt):
 - Enforce British English spelling (`-ise`, `-our`), down-style capitalisation and Guardian house style.
 - Validate typography and punctuation: double quotation marks for speech, straight quotes in Markdown, zero unspaced em-dashes. Spaced en-dashes (` – `) are explicitly permitted for parenthetical pauses.
-- Run trope check against AI writing clichés and brochure adjectives.
 - Preserve authorial voice, structural design and verbatim quotations.
 ```
 

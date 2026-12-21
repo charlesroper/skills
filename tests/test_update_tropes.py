@@ -1,5 +1,6 @@
 """Unit tests for the on-demand avoid-ai-writing upstream checker."""
 
+import shutil
 import sys
 import tempfile
 import unittest
@@ -23,9 +24,13 @@ class TestSnapshotHeader(unittest.TestCase):
                 "snapshot 21 December 2026.\n",
                 encoding="utf-8",
             )
-            version, commit = update_tropes.read_snapshot(path)
-        self.assertEqual(version, "3.42.0")
-        self.assertEqual(commit, "cbee1dd9326f958d48dd9586f89d07857842a598")
+            snapshot = update_tropes.read_snapshot(path)
+        self.assertEqual(
+            snapshot,
+            update_tropes.Snapshot(
+                "3.42.0", "cbee1dd9326f958d48dd9586f89d07857842a598"
+            ),
+        )
 
     def test_missing_header_raises(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -34,15 +39,43 @@ class TestSnapshotHeader(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update_tropes.read_snapshot(path)
 
+    def test_verify_notice_passes_when_matching_and_raises_on_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = Path(tmp) / "writing-well"
+            ref = skill_dir / "references" / "tropes.md"
+            ref.parent.mkdir(parents=True)
+            notice = skill_dir / "THIRD_PARTY_NOTICES.md"
+            snap = update_tropes.Snapshot("3.42.0", "a" * 40)
+            notice.write_text(
+                f"conorbronsdon/avoid-ai-writing v3.42.0 at commit `{snap.commit}`.\n",
+                encoding="utf-8",
+            )
+            update_tropes.verify_notice(ref, snap)
+
+            notice.write_text(
+                f"conorbronsdon/avoid-ai-writing v3.41.0 at commit `{'b' * 40}`.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                update_tropes.verify_notice(ref, snap)
+
 
 class TestChangeClassification(unittest.TestCase):
-    def test_reports_added_removed_and_changed_headings(self):
-        old = "### Kept\nSame.\n\n### Changed\nOld.\n\n### Removed\nGone.\n"
-        new = "### Kept\nSame.\n\n### Changed\nNew.\n\n### Added\nHere.\n"
+    def test_reports_added_removed_and_changed_headings_across_levels(self):
+        old = (
+            "# Title\nOld intro.\n\n"
+            "### Kept\nSame.\n\n"
+            "##### Deep Removed\nGone.\n"
+        )
+        new = (
+            "# Title\nNew intro.\n\n"
+            "### Kept\nSame.\n\n"
+            "##### Deep Added\nHere.\n"
+        )
         changes = update_tropes.classify_changes(old, new)
-        self.assertEqual(changes["added"], ["### Added"])
-        self.assertEqual(changes["removed"], ["### Removed"])
-        self.assertEqual(changes["changed"], ["### Changed"])
+        self.assertEqual(changes["added"], ["##### Deep Added"])
+        self.assertEqual(changes["removed"], ["##### Deep Removed"])
+        self.assertEqual(changes["changed"], ["# Title"])
 
     def test_save_review_files_writes_diff(self):
         files = {
@@ -55,8 +88,6 @@ class TestChangeClassification(unittest.TestCase):
             self.assertIn("+new", (out / "SKILL.md.diff").read_text(encoding="utf-8"))
             self.assertTrue((out / "references-patterns.md.new").is_file())
         finally:
-            import shutil
-
             shutil.rmtree(out)
 
 

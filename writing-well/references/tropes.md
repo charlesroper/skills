@@ -11,7 +11,7 @@ Use P0 and P1 for quick passes. A full audit covers all three tiers. Entries not
 ### P0 — Credibility killers (fix immediately)
 
 - Cutoff disclaimers ("While specific details are limited...", "As of my last update").
-- Chatbot artifacts ("I hope this helps!", "Great question!").
+- Chatbot artefacts ("I hope this helps!", "Great question!").
 - Vague attributions without sources ("Experts believe").
 - Significance inflation on routine events.
 - Hashtag stuffing in strict social and investor registers.
@@ -27,7 +27,7 @@ Use P0 and P1 for quick passes. A full audit covers all three tiers. Entries not
 - Generic future-narrative closers.
 - Social endorsement closers.
 - Lingering-attention claims.
-- Narrated candor.
+- Narrated candour.
 - Hedge-stacked predictions.
 - Real/actual adjective inflation.
 - Moral-adjective category errors.
@@ -46,6 +46,7 @@ Use P0 and P1 for quick passes. A full audit covers all three tiers. Entries not
 - Uniform paragraph length.
 - Copula avoidance (`serves as`, `features`, `boasts`).
 - Transition phrases (`Moreover`, `Furthermore`, `Additionally`).
+- Hashtag stuffing (blog and technical-blog registers).
 - Tier 3 phrase repetition (same phrase 2+ times).
 - Unnecessary hyphenation.
 
@@ -81,11 +82,17 @@ Treat correct spacing, punctuation and capitalisation as a style choice. When ed
 
 #### Negative parallelism
 
-Rewrite "It's not X — it's Y" and "This isn't about X, it's about Y" as direct positive statements. Allow one per piece and only when it serves the argument. This includes the split-sentence form ("The headline isn't the speed. The real story is Y."), the multi-negation countdown ("It's not the price. It's not the features. It's the trust.") and the tailing negation ("...no guessing"). Replace the tail with a real clause or cut it. Flag the minimizer form ("isn't just/merely/simply X, it's Y") on sight; flag a repeated minimizer pattern or one that dismisses a minimum nobody proposed. Keep ordinary correlatives ("not only X but also Y", "not X but Y") and real corrections.
+Rewrite "It's not X — it's Y" and "This isn't about X, it's about Y" as direct positive statements. Allow one per piece and only when it serves the argument. This includes the split-sentence form ("The headline isn't the speed. The real story is Y."), the multi-negation countdown ("It's not the price. It's not the features. It's the trust.") and the tailing negation ("...no guessing"). Replace the tail with a real clause or cut it. Flag the minimiser form ("isn't just/merely/simply X, it's Y") on sight; flag a repeated minimiser pattern or one that dismisses a minimum nobody proposed. Keep ordinary correlatives ("not only X but also Y", "not X but Y") and real corrections ("It is not a timeout, it is a refused connection. The server sent a reset.").
+
+- **Before:** "It is not just a dashboard, it is a foundation for trust. It shows queue depth."
+- **After:** "The dashboard is a foundation for trust. It shows queue depth."
 
 #### Hollow intensifiers
 
-Cut `genuine`/`genuinely`, `real` (as in "a real improvement"), `truly`, `quite frankly`, `to be honest`, `let's be clear`, `it's worth noting that` and emphatic `actually`. Keep `actually` when it marks a correction or expectation gap named nearby.
+Cut `genuine`/`genuinely`, `real` (as in "a real improvement"), `truly`, `quite frankly`, `to be honest`, `let's be clear`, `it's worth noting that` and emphatic `actually`. Keep `actually` when it marks a correction or expectation gap named nearby ("We expected a cache hit. It was actually a miss.").
+
+- **Before:** "This actually makes the process simpler."
+- **After:** "This makes the process simpler."
 
 #### Vague endorsement ("worth [verb]ing")
 
@@ -185,6 +192,9 @@ Flag hyphenated `load-bearing` only when it modifies `assumption`, `claim`, `inv
 | commence | start, begin |
 | ascertain | find out, determine, learn |
 | endeavor | effort, attempt, try |
+
+- **Before:** "We will delve into the results."
+- **After:** "We will examine the results."
 
 #### Tier 2 — Flag when 2+ appear in the same paragraph
 
@@ -325,7 +335,10 @@ A figure of speech stands in for a plain statement: "Temperature is a dial worth
 
 ### Hedge-stacked predictions
 
-Stacking a modal with a hedge adverb: "could potentially create", "may eventually unlock", "might ultimately transform". Keep the one qualifier that preserves the source's intended uncertainty. If the intended confidence is unclear and matters, leave it and ask.
+Stacking a modal with a hedge adverb: "could potentially create", "may eventually unlock", "might ultimately transform". Keep the one qualifier that preserves the source's intended uncertainty. If the intended confidence is unclear and matters, leave it and ask. Keep distinct conditions ("The cache might reduce latency if the working set fits in memory.").
+
+- **Before:** "The cache could potentially reduce latency; we have not measured it."
+- **After:** "The cache could reduce latency; we have not measured it."
 
 ### "Real/actual" adjective inflation
 
@@ -337,7 +350,7 @@ Moral or character adjectives (`honest`, `genuine`, `faithful`, `truthful`) pair
 
 ### Transformation crutch
 
-Repeated unexplained relabeling: "the concern turns into panic", "a feature turns into a strategy". Ask what changed; use supplied facts if they explain it. Preserve literal transformations ("water turns into ice"), supported metaphors and changes explained elsewhere in the passage. Repeated labels with no explanation still flag.
+Repeated unexplained relabelling: "the concern turns into panic", "a feature turns into a strategy". Ask what changed; use supplied facts if they explain it. Preserve literal transformations ("water turns into ice"), supported metaphors and changes explained elsewhere in the passage. Repeated labels with no explanation still flag.
 
 ### Hashtag stuffing
 
@@ -345,11 +358,14 @@ Long trailing hashtag blocks (6+ tags on a short post) distract, especially broa
 
 ### Bullet lists of bare noun phrases
 
-Five or more consecutive bullets where each is a short (≤6 word) adjective-plus-noun phrase with no verb: "Stable mining efficiency / Reliable pool connectivity / Optimized RandomX performance". When restructuring is authorized, convert to prose or rewrite as full claims using supplied details. Preserve genuine list content such as changelog entries, todos, parameter docs and ingredient lists.
+Five or more consecutive bullets where each is a short (≤6 word) adjective-plus-noun phrase with no verb: "Stable mining efficiency / Reliable pool connectivity / Optimized RandomX performance". When restructuring is authorised, convert to prose or rewrite as full claims using supplied details. Preserve genuine list content such as changelog entries, todos, parameter docs and ingredient lists.
 
 ### Copula avoidance
 
-Passages that replace "is" or "has" with fancier verbs such as "serves as", "features", "boasts", "presents" or "represents" can sound like press releases. Default to "is" or "has" unless a more specific verb adds meaning. Keep a product noun or actual role ("Mina serves as chair during the hearing").
+Passages that replace "is" or "has" with fancier verbs such as "serves as", "features", "boasts", "presents" or "represents" can sound like press releases. Default to "is" or "has" unless a more specific verb adds meaning. Keep a product noun ("The app has three features.") or actual role ("Mina serves as chair during the hearing.").
+
+- **Before:** "The app features a dashboard."
+- **After:** "The app has a dashboard."
 
 ### Subjectless fragments and agentless passives
 
@@ -357,19 +373,25 @@ Dropped subjects and hidden actors: "No configuration file needed.", "The result
 
 ### False agency
 
-An obscured accountable decision-maker: "The decision emerged after the offsite." Apply only when a specific person or team exercised judgment and naming them matters. Name the actor only when the source identifies them; otherwise ask who decided. Preserve conventional personification ("the data shows"), literal system behavior and collective shorthand ("the market rewards shipping").
+An obscured accountable decision-maker: "The decision emerged after the offsite." Apply only when a specific person or team exercised judgment and naming them matters. Name the actor only when the source identifies them; otherwise ask who decided. Preserve conventional personification ("the data shows"), literal system behaviour and collective shorthand ("the market rewards shipping").
 
 ### Synonym cycling
 
 Rotating synonyms in one paragraph ("developers... engineers... practitioners... builders") for the same referent obscures the clearest term. Use that term consistently. If the right word appears three times, keep all three. If different labels name distinct concepts, keep both and flag ambiguity instead.
 
+- **Before:** "The queue feeds the conduit. The queue drains to storage."
+- **After:** "The queue feeds the stream. The queue drains to storage."
+
 ### Vague attributions
 
 "Experts believe", "Studies show", "Research suggests", "Industry leaders agree", "Industry analysts say" without naming the expert or study. Cite the source when supplied; otherwise flag the gap or cut the unsupported claim. Do not turn an attributed claim into the writer's own assertion by dropping the attribution, and do not invent a source.
 
+- **Before:** "Experts say retries help. The cited authors are Mina and Jo."
+- **After:** "Mina and Jo say retries help."
+
 ### Vague connection
 
-"associated with", "connected with", "in connection with" or "in association with" used to avoid naming a person's or organization's actual relationship: "was associated with the leadership of Harbor Labs." Write the supplied relationship; if the source does not name it, flag the gap. Keep statistical associations, stated cultural associations and ordinary legal usage.
+"associated with", "connected with", "in connection with" or "in association with" used to avoid naming a person's or organisation's actual relationship: "was associated with the leadership of Harbor Labs." Write the supplied relationship; if the source does not name it, flag the gap. Keep statistical associations, stated cultural associations and ordinary legal usage.
 
 ### Filler phrases
 
@@ -383,7 +405,7 @@ Strip mechanical padding:
 
 "The future looks bright", "Only time will tell", "One thing is certain", "As we move forward". Cut filler disguised as conclusions. Add a closing thought only when the source supplies one.
 
-### Chatbot artifacts
+### Chatbot artefacts
 
 "I hope this helps!", "Certainly!", "Absolutely!", "Great question!", "Feel free to reach out", "Let me know if you need anything else". Remove conversational filler and sign-offs. Also cut meta-narration that announces the piece ("In this article, we will explore...", "Let's dive in!") and start directly.
 
@@ -449,11 +471,14 @@ Check welded open noun phrases: "research-impact aggregator" becomes "research i
 ### Cutoff disclaimers
 
 - **Source-availability hedges:** "While specific details are limited based on available information", "is not widely documented", "in the available sources". Use corrected information only when supplied; otherwise remove the unsupported sentence or flag the gap. Keep checkable statements of what a named source omits ("The 1890 register does not name the owner") and flag inferences drawn from its silence.
-- **Knowledge-cutoff statements:** "As of my last update", "as of my knowledge cutoff", "I don't have access to real-time data." Treat these as artifacts and state what is known or flag the gap.
+- **Knowledge-cutoff statements:** "As of my last update", "as of my knowledge cutoff", "I don't have access to real-time data." Treat these as artefacts and state what is known or flag the gap.
 
 ### Speculative gap-filling
 
 Hedged speculation formatted as background: "maintains a relatively low public profile", "is believed to have", "likely began his career in", "appears to have studied". Cut the speculation or use a supplied fact. Keep a hypothesis the writer actually makes ("The router may have failed, but we have not checked it"). Adapted from `blader/humanizer` P21.
+
+- **Before:** "The log records a disconnect. The router failed."
+- **After:** "The log records a disconnect. The cause is unknown."
 
 ### Unfilled placeholders
 
@@ -491,6 +516,9 @@ A curatorial sign-off on a shared link: "This one is worth your time:", "This on
 
 "What surprised me most", "I was fascinated to discover", "What struck me was", "I was excited to learn", "The most interesting part", and bare headers such as "Interesting part of the project:". Cut the empty frame when it adds nothing; lead with the fact. Keep authentic reactions and rankings even when their rationale is missing, and keep the expectation and reason together when supplied. Also applies to "hit differently" / "hits different".
 
+- **Before:** "What surprised me most was that the export had 31 rows; I expected 40."
+- **After:** "I expected 40 rows; the export had 31, which surprised me most."
+
 ### Lingering-attention claims
 
 "The line I keep coming back to", "I can't stop thinking about this", "this has been rattling around in my head all week". The frame claims duration of attention before a reason exists. Keep it when the sentence says why the thing recurred ("I keep coming back to Hirschman's exit-voice framing because it predicts which engineers quit"). Otherwise delete the frame and open on the point.
@@ -498,6 +526,9 @@ A curatorial sign-off on a shared link: "This one is worth your time:", "This on
 ### False concession structure
 
 "While X is impressive, Y remains a challenge", "Although X has made strides, Y is still an open question." When both halves stay vague, the frame sounds balanced without weighing anything. Preserve every supplied claim, assessment and limitation; cut only the empty balancing language. Keep factual tradeoffs and temporal "while".
+
+- **Before:** "While the platform is impressive, challenges remain. It exports CSV but cannot export PDF."
+- **After:** "The platform is impressive and still has challenges. It exports CSV but cannot export PDF."
 
 ### Invented contrast-pair mirroring
 
@@ -519,7 +550,7 @@ One half of a contrast is a real term and the other is an invented mirror for sy
 
 "Three key takeaways", "Five things to know", "Here are the top seven" when items need neither count nor sequence. Numbered lists are justified when the source has that many discrete, parallel items. Report padding; rebuild only with structural scope.
 
-### Reasoning chain artifacts
+### Reasoning chain artefacts
 
 "Let me think step by step", "Breaking this down", "To approach this systematically", "Step 1:", "Here's my thought process", "First, let's consider", "Working through this logically". Cut scaffolding while preserving supplied reasoning. Reordering conclusion and evidence needs structural scope.
 
@@ -527,7 +558,7 @@ One half of a contrast is a real term and the other is an invented mirror for sy
 
 "Great question!", "Excellent point!", "You're absolutely right!", "That's a really insightful observation." These reward the asker instead of answering. Remove them entirely.
 
-### Narrated candor
+### Narrated candour
 
 Announcing a disclosure instead of disclosing: "Two caveats I would rather flag than let you discover later:", "I want to be upfront:", "To be fully transparent:", "Being honest about the limitations here:". Cut the separable clause about disclosing; say "Two caveats:" and state them. Keep substantive admissions ("I haven't tested this on Windows") and conventional conflict-of-interest disclosures such as "In the interest of full disclosure, I own shares in the company".
 
@@ -539,11 +570,11 @@ Announcing a disclosure instead of disclosing: "Two caveats I would rather flag 
 
 "It's worth noting that", "Interestingly", "Surprisingly", "Importantly", "Significantly", "Notably", "Certainly", "Undoubtedly", "Without a doubt"; also "Here's what's interesting" and persuasive-authority tropes "the real question is", "at its core", "fundamentally", "make no mistake", "the truth is". They tell the reader how to feel or announce depth. Cut them and lead with the substance. Flag by density: one "notably" in a long piece is fine; three in 500 words is stacking.
 
-### Self-labeling significance
+### Self-labelling significance
 
 After listing items, pointing back at one to label it: "That last move is the contrarian one", "This is the interesting part", "That third bullet is the real story", "Here's where it gets clever." Cut the label and let the explanation do the work. Moving or expanding an item needs structural scope and supplied detail.
 
-### Dramatized contrast against the crowd
+### Dramatised contrast against the crowd
 
 "shipped it in 2022, while everyone else was still debating timelines", "built it in a weekend, while the industry wrote think-pieces." The crowd is invented, so the contrast costs nothing. State the supported fact and cut the crowd clause; name competitors only when supplied. Also flag teaser forms "the call most leaders still won't make". Keep literal simultaneity ("she read while everyone else watched the movie").
 
@@ -553,15 +584,15 @@ In conversational registers, a reply of roughly under 150 words with four or mor
 
 ### Recap-flattery opener
 
-Replying by summarizing the reader's own work back at them with praise: "Thanks for all the legwork here — the migration script and the rollback plan you worked through are what made this possible." Cut the recap and keep any genuine thanks or substantive response. Do not add agreement or promised comments to replace it.
+Replying by summarising the reader's own work back at them with praise: "Thanks for all the legwork here — the migration script and the rollback plan you worked through are what made this possible." Cut the recap and keep any genuine thanks or substantive response. Do not add agreement or promised comments to replace it.
 
 ### Excessive structure
 
-Too many headings (>3 in under 300 words), too many bullet items (8+ in under 200 words when not list-shaped), formulaic section headers ("Overview", "Key Points", "Summary", "Conclusion", "Introduction") and fragmented headers (a heading followed by a one-line warm-up that restates it). Report during ordinary cleanup; merge, rename or convert only when structural editing is authorized. Keep API parameter lists, ordered instructions and genuine lists. Adapted from `blader/humanizer` P29.
+Too many headings (>3 in under 300 words), too many bullet items (8+ in under 200 words when not list-shaped), formulaic section headers ("Overview", "Key Points", "Summary", "Conclusion", "Introduction") and fragmented headers (a heading followed by a one-line warm-up that restates it). Report during ordinary cleanup; merge, rename or convert only when structural editing is authorised. Keep API parameter lists, ordered instructions and genuine lists. Adapted from `blader/humanizer` P29.
 
 ### Diff-anchored writing
 
-Documentation or comments narrating a change instead of describing the current thing: "This function was added to replace the previous approach of iterating through all items." Describe current behavior using implementation and rationale already present. If history matters, move it to the changelog, release notes or commit message when scope permits; those versioned documents legitimately narrate change. Adapted from `blader/humanizer` P30.
+Documentation or comments narrating a change instead of describing the current thing: "This function was added to replace the previous approach of iterating through all items." Describe current behaviour using implementation and rationale already present. If history matters, move it to the changelog, release notes or commit message when scope permits; those versioned documents legitimately narrate change. Adapted from `blader/humanizer` P30.
 
 ### Performed-insight phrases
 
@@ -573,7 +604,7 @@ Two or more "no..." items in a row ("No fluff, no filler, no jargon."), stacked 
 
 ### Dev-blog boilerplate
 
-Developer-marketing slogans: "batteries included", "it just works", "zero config", "sane defaults", "small enough to fit in your head". Name a concrete behavior when the source supplies it; otherwise cut the slogan or flag the missing detail. Keep quoting a product's own tagline or discussing the phrase itself.
+Developer-marketing slogans: "batteries included", "it just works", "zero config", "sane defaults", "small enough to fit in your head". Name a concrete behaviour when the source supplies it; otherwise cut the slogan or flag the missing detail. Keep quoting a product's own tagline or discussing the phrase itself.
 
 ### Stacked rhetorical questions
 
@@ -595,6 +626,9 @@ A colon opening onto exactly three comma-separated items: "separate ports, proce
 
 A run of clipped fragments engineered so every beat lands like a quotable closer: "It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone." Keep a fragment that earns its emphasis and fold the rest into ordinary sentences using only supplied subjects, claims and causal links. Do not add a product name, rationale or conclusion the run does not establish. Also flag repeated empty concessions ("Not always. Not perfectly.") when repeated to stage honesty without explaining failure, and repeated setup/reversal punchlines when they replace concrete claims with generic surprise. Keep meaningful concessions, isolated intentional pairs, supported distinctions and intentional comedy. Adapted from `blader/humanizer` P31 and `welttowelt/stop-slop-refined`.
 
+- **Before:** "We planned for every failure mode. Except the one that happened."
+- **After:** "We planned for every failure mode except the one that happened."
+
 ### Rhythm and uniformity
 
 Review structural regularity across a passage: runs of similarly shaped sentences, uniform pacing, symmetrical phrasing and repeated same-size paragraphs. Vary sentence length by clarifying the source, not by imposing word-count bands, adding questions or chopping into fragments. Repeated words are fine when they are the right word; vary only when natural. Preserve first person, opinions, preferences and reactions; their absence is not a finding. Do not over-polish: natural disfluency, idiosyncratic word choices and uneven pacing are part of voice.
@@ -610,7 +644,3 @@ Can you swap two body paragraphs without breaking the piece? If order does not m
 ### Treadmill effect / low information density (content test)
 
 Read each paragraph and ask what is actually new. The failure restates the premise in fresh words instead of advancing it; a large cut loses no information. Compare the conclusion with the opening and each section with the previous one. Point to repeated claims that add no result, example or qualification. Keep useful recaps and summaries the genre requires. Substantial condensation needs broad structural scope. Adapted from `Aboudjem/humanizer-skill` P43.
-
-### When to rewrite from scratch vs. patch
-
-Five or more justified vocabulary findings across multiple categories, three or more distinct pattern categories, and uniform sentence or paragraph structure can support a structural diagnosis. Report that diagnosis during ordinary cleanup and patch only the authorized spans. Rebuild from the source's core point only when the user explicitly permits broad restructuring; pattern density does not grant permission or prove authorship.

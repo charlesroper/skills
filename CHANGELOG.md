@@ -6,6 +6,20 @@ All notable changes to this repository are documented in this file.
 
 ### Changed
 
+- `writing-well`: Load `references/tropes.md` unconditionally in step 4, write
+  rule prose in British English while keeping US trigger spellings in tables
+  and quoted examples, restore upstream before/after pairs where they exist,
+  restore the P2 hashtag-stuffing triage entry and remove the upstream
+  rewrite-workflow section.
+- Editorial Pipeline: Move AI writing pattern checks fully to Stage 1
+  (`writing-well`) and remove them from the Stage 2 Sub-Editor Gate in
+  `GLOSSARY.md`, `setup-writing-framework/SKILL.md` and its tests.
+- `scripts/update_tropes.py`: Report every Markdown heading level, bundle
+  version and commit in a `Snapshot` type, and verify the shipped MIT notice
+  matches the recorded snapshot.
+- `docs/agents/update-tropes.md`: Require British English rule prose, record
+  the snapshot date, verify non-`main` refs with `--ref`, and check the README
+  structure tree.
 - `writing-well`: Replace the tropes.fyi catalogue with a concise reference
   adapted from `conorbronsdon/avoid-ai-writing` v3.42.0, record the snapshot
   commit, add MIT attribution in `writing-well/THIRD_PARTY_NOTICES.md`, and

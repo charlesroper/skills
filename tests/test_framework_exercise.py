@@ -139,19 +139,9 @@ class TestWritingFrameworkExercise(unittest.TestCase):
         self.assertNotIn("To sum up", content)
 
     def test_stage2_sub_editor_gate_rules_across_all_samples(self):
-        """Verify all sample files adhere to Stage 2 Sub-Editor Gate and trope rules."""
+        """Verify all sample files adhere to Stage 2 Sub-Editor Gate rules."""
         sample_files = list(EXERCISE_DIR.glob("*.md"))
         self.assertGreaterEqual(len(sample_files), 5)
-
-        banned_tropes = [
-            "In conclusion",
-            "To sum up",
-            "In summary",
-            "It is worth noting",
-            "seamlessly",
-            "robust",
-            "cutting-edge",
-        ]
 
         for sample_file in sample_files:
             text = sample_file.read_text(encoding="utf-8")
@@ -163,9 +153,6 @@ class TestWritingFrameworkExercise(unittest.TestCase):
             self.assertNotIn("’", text, f"{sample_file.name} contains closing single curly quote")
             self.assertNotIn("→", text, f"{sample_file.name} contains Unicode right arrow")
             self.assertNotIn("←", text, f"{sample_file.name} contains Unicode left arrow")
-
-            for trope in banned_tropes:
-                self.assertNotIn(trope, text, f"{sample_file.name} contains banned trope '{trope}'")
 
     def test_setup_writing_framework_scaffolding_behavior(self):
         """Verify setup-writing-framework scaffolding logic in an isolated test directory."""
@@ -194,7 +181,6 @@ class TestWritingFrameworkExercise(unittest.TestCase):
                 "Run all drafted prose, documentation and copy through `style-guardian` before delivery (commit messages are exempt):\n"
                 "- Enforce British English spelling (`-ise`, `-our`), down-style capitalisation and Guardian house style.\n"
                 "- Validate typography and punctuation: double quotation marks for speech, straight quotes in Markdown, zero unspaced em-dashes. Spaced en-dashes (` – `) are explicitly permitted for parenthetical pauses.\n"
-                "- Run trope check against AI writing clichés and brochure adjectives.\n"
                 "- Preserve authorial voice, structural design and verbatim quotations.\n"
             )
 

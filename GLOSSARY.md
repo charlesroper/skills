@@ -13,7 +13,7 @@ The concrete question, decision, or task a reader brings to a piece of writing.
 _Avoid_: User intent, target audience, goal
 
 **Universal Core**:
-The baseline Zinsser and anti-trope writing rules in `writing-well/SKILL.md` (humanity, unity, clutter removal, active verbs, concrete nouns, payload-first, and trope avoidance) that apply across every Surface before surface-specific layout and structural rules fire.
+The baseline Zinsser writing rules in `writing-well/SKILL.md` (humanity, unity, clutter removal, active verbs, concrete nouns and payload-first) that apply across every Surface before surface-specific layout and structural rules fire. AI writing pattern avoidance is consulted in `writing-well/references/tropes.md`.
 _Avoid_: Base rules, global defaults
 
 **Concept Grounding**:
@@ -37,5 +37,5 @@ The adapted catalogue of AI writing patterns in `writing-well/references/tropes.
 _Avoid_: Tropes skill, Stage 2 tropes
 
 **Sub-Editor Gate**:
-Stage 2 of the Editorial Pipeline, which enforces house spelling, typography (such as spaced en-dashes ` – ` over em-dashes `—`), capitalisation, number formatting, and trope removal while preserving the draft's structure and argument.
+Stage 2 of the Editorial Pipeline, which enforces house spelling, typography (such as spaced en-dashes ` – ` over em-dashes `—`), capitalisation, number formatting and grammar while preserving the draft's structure and argument.
 _Avoid_: Linter pass, style filter

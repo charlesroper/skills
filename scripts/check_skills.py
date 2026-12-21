@@ -7,7 +7,7 @@ Verifies:
    `disable-model-invocation`).
 2. Markdown link check: every relative link resolves to an existing file/anchor.
 3. README registration check: every skill directory is registered in root README.md.
-4. Authored typography check: authored Markdown files (excluding upstream-synced
+4. Authored typography check: authored Markdown files (excluding upstream-derived
    reference volumes) contain 0 unspaced em-dashes, 0 curly quotes, and 0 Unicode arrows.
    Spaced en-dashes (` – `) are explicitly permitted.
 """
@@ -260,7 +260,7 @@ def check_markdown_links(file_path: Path, repo_root: Path) -> list[str]:
 
 
 def is_exempt_from_typography(rel_posix_path: str) -> bool:
-    """Check if file is an upstream-synced reference volume exempt from typography rules."""
+    """Check if file is an upstream-derived reference volume exempt from typography rules."""
     if rel_posix_path.endswith("references/tropes.md") or "/references/tropes.md" in rel_posix_path:
         return True
     if "references/guardian-style-guide-" in rel_posix_path:

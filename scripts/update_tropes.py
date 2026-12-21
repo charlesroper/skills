@@ -6,9 +6,10 @@
 """Check avoid-ai-writing for upstream changes on demand.
 
 Reads the recorded upstream version and commit from
-writing-well/references/tropes.md, downloads upstream SKILL.md and
-references/patterns.md at the recorded commit and at a target ref, and prints
-what changed. Never edits our adapted reference.
+writing-well/references/tropes.md, verifies writing-well/THIRD_PARTY_NOTICES.md
+matches when present, downloads upstream SKILL.md and references/patterns.md at
+the recorded commit and at a target ref, and prints what changed. Never edits
+our adapted reference.
 
 Usage:
     python3 scripts/update_tropes.py
@@ -26,6 +27,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -38,20 +40,38 @@ DEFAULT_REFERENCE = (
     / "references"
     / "tropes.md"
 )
-HEADING = re.compile(r"^(#{2,4})\s+(.+?)\s*$")
+HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 VERSION = re.compile(r"^version:\s*[\"']?([^\"'\s]+)", re.MULTILINE)
 COMMIT = re.compile(r"\b([0-9a-f]{40})\b")
 
 
-def read_snapshot(path: Path) -> tuple[str, str]:
-    """Return the upstream version and commit recorded in the reference."""
+class Snapshot(NamedTuple):
+    version: str
+    commit: str
+
+
+def read_snapshot(path: Path) -> Snapshot:
+    """Return the upstream version and commit recorded in a Markdown file."""
     text = path.read_text(encoding="utf-8")
-    line = next((line for line in text.splitlines() if REPO in line), "")
-    version_match = re.search(r"\bv([0-9][^\s,)]*)", line)
-    commit_match = COMMIT.search(line)
-    if not version_match or not commit_match:
-        raise ValueError(f"{path}: cannot read upstream version and commit from header")
-    return version_match.group(1), commit_match.group(1)
+    version_match = re.search(r"\bv([0-9][^\s,)]*)", text)
+    commit_match = COMMIT.search(text)
+    if REPO not in text or not version_match or not commit_match:
+        raise ValueError(f"{path}: cannot read upstream version and commit")
+    return Snapshot(version_match.group(1), commit_match.group(1))
+
+
+def verify_notice(reference_path: Path, snapshot: Snapshot) -> None:
+    """Check sibling THIRD_PARTY_NOTICES.md matches snapshot when present."""
+    notice_path = reference_path.parent.parent / "THIRD_PARTY_NOTICES.md"
+    if not notice_path.is_file():
+        return
+    notice_snapshot = read_snapshot(notice_path)
+    if notice_snapshot != snapshot:
+        raise ValueError(
+            f"{notice_path}: snapshot v{notice_snapshot.version} @ "
+            f"{notice_snapshot.commit} disagrees with {reference_path} "
+            f"v{snapshot.version} @ {snapshot.commit}"
+        )
 
 
 def fetch_text(url: str) -> str:
@@ -89,7 +109,7 @@ def skill_version(skill_text: str, fallback: str) -> str:
 
 
 def heading_sections(text: str) -> dict[str, str]:
-    """Map each level-2 to level-4 heading to its body text."""
+    """Map each Markdown heading (levels 1 to 6) to its body text."""
     sections: dict[str, str] = {}
     current: str | None = None
     lines: list[str] = []
@@ -109,7 +129,7 @@ def heading_sections(text: str) -> dict[str, str]:
 
 
 def classify_changes(old: str, new: str) -> dict[str, list[str]]:
-    """Return added, removed and changed headings between two catalogues."""
+    """Return added, removed and changed headings between two files."""
     old_sections = heading_sections(old)
     new_sections = heading_sections(new)
     added = sorted(set(new_sections) - set(old_sections))
@@ -141,16 +161,14 @@ def save_review_files(commit: str, files: dict[str, tuple[str, str]]) -> Path:
 
 
 def report(
-    old_version: str,
-    old_commit: str,
-    target_version: str,
-    target_commit: str,
+    recorded: Snapshot,
+    target: Snapshot,
     files: dict[str, tuple[str, str]],
 ) -> bool:
     """Print the upstream report. Return True when reference files changed."""
     changed_files = [path for path, (old, new) in files.items() if old != new]
-    print(f"Snapshot: v{old_version} @ {old_commit}")
-    print(f"Target:   v{target_version} @ {target_commit}")
+    print(f"Snapshot: v{recorded.version} @ {recorded.commit}")
+    print(f"Target:   v{target.version} @ {target.commit}")
     if not changed_files:
         print("Upstream files match the recorded snapshot.")
         print("No reference update needed.")
@@ -167,10 +185,10 @@ def report(
             print(f"  {label.capitalize()} headings: {len(items)}")
             for heading in items:
                 print(f"    - {heading}")
-    out = save_review_files(target_commit, files)
+    out = save_review_files(target.commit, files)
     print(f"Files and diffs: {out}")
     print("Update writing-well/references/tropes.md after review, then record the")
-    print("new version and commit in its header.")
+    print("new version and commit in its header and writing-well/THIRD_PARTY_NOTICES.md.")
     return True
 
 
@@ -195,20 +213,21 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     try:
-        old_version, old_commit = read_snapshot(args.reference)
+        recorded = read_snapshot(args.reference)
+        verify_notice(args.reference, recorded)
         target_commit = resolve_commit(args.ref)
-        if target_commit == old_commit:
-            print(f"Snapshot is current: v{old_version} @ {old_commit}")
+        if target_commit == recorded.commit:
+            print(f"Snapshot is current: v{recorded.version} @ {recorded.commit}")
             return 0
         files: dict[str, tuple[str, str]] = {}
         for path in FILES:
-            old_text = fetch_text(raw_url(old_commit, path))
+            old_text = fetch_text(raw_url(recorded.commit, path))
             new_text = fetch_text(raw_url(target_commit, path))
             files[path] = (old_text, new_text)
-        new_version = skill_version(files["SKILL.md"][1], "unknown")
-        changed = report(
-            old_version, old_commit, new_version, target_commit, files
+        target = Snapshot(
+            skill_version(files["SKILL.md"][1], "unknown"), target_commit
         )
+        changed = report(recorded, target, files)
         return 1 if changed else 0
     except (HTTPError, URLError, TimeoutError, ValueError, OSError) as error:
         print(f"Could not check upstream: {error}", file=sys.stderr)
