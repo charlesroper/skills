@@ -52,17 +52,18 @@ Preserve our concise entry format, attribution and
    the pointer in `writing-well/SKILL.md` step 4, the `writing-well` summary
    and the `Structure` tree in `README.md` still match the files on disk.
    *Completion: version, commit, changelog, README and pointers agree.*
-5. **Verify.** Run (passing `--ref <target>` when verifying a non-`main`
-   snapshot):
+5. **Verify.** Run the upstream check first, passing `--ref <target>` when
+   verifying a non-`main` snapshot, then run the repository verification
+   command:
 
    ```sh
    python3 scripts/update_tropes.py
-   python3 scripts/check_skills.py
-   python3 -m unittest discover -s tests -p "test_*.py"
+   bash scripts/verify.sh
    ```
 
    *Completion: the update script reports the snapshot is current (with
-   `writing-well/THIRD_PARTY_NOTICES.md` matching) and every check passes.*
+   `writing-well/THIRD_PARTY_NOTICES.md` matching) and `scripts/verify.sh`
+   passes.*
 6. **Report.** State the old and new version and commit. List every added,
    removed and changed heading with its outcome and reason, the files changed,
    and the checks run. *Completion: every reported heading and changed file is

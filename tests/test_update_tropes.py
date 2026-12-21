@@ -60,6 +60,13 @@ class TestSnapshotHeader(unittest.TestCase):
                 update_tropes.verify_notice(ref, snap)
 
 
+class TestRepositorySnapshot(unittest.TestCase):
+    def test_reference_and_notice_record_the_same_snapshot(self):
+        reference = SCRIPTS_DIR.parent / "writing-well" / "references" / "tropes.md"
+        snapshot = update_tropes.read_snapshot(reference)
+        update_tropes.verify_notice(reference, snapshot)
+
+
 class TestChangeClassification(unittest.TestCase):
     def test_reports_added_removed_and_changed_headings_across_levels(self):
         old = (

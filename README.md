@@ -87,3 +87,11 @@ skills/
   ste-80/
     SKILL.md
 ```
+
+## Development
+
+Run the same verification command used by CI:
+
+```sh
+bash scripts/verify.sh
+```

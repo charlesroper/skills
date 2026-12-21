@@ -71,6 +71,13 @@ All notable changes to this repository are documented in this file.
 
 ### Added
 
+- Tooling: Add `scripts/verify.sh` as the single local and CI verification
+  command for tests, the Guardian self-test and the repository validator.
+- Tests: Check relative links inside standalone installed skill bundles,
+  require the `writing-well` MIT notice, and verify the repository reference
+  and notice record the same upstream snapshot.
+- Docs: Add `CODING_STANDARDS.md` for agent-facing judgement calls and ADR
+  0003 for the adapted reference and on-demand updater decision.
 - `maintainable-css`: Add a human-facing `README.md` explaining why Modern
   MaintainableCSS works well for humans and agents, linking core concepts to
   `maintainablecss.com` and documenting the five modern CSS augmentations.
